@@ -1,0 +1,3 @@
+[submodule "members/rich/we3-reframe-systems"]
+	path = members/rich/we3-reframe-systems
+	url = https://github.com/richcahill/we3-reframe-systems.git
