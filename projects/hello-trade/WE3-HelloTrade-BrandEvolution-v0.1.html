@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WE3 × HelloTrade: Brand evolution proposal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='285 193 1984 620' xmlns='http://www.w3.org/2000/svg' fill='%232C6AFC'%3E%3Cpath d='M2127.53 315.241H1658.33V193H2041.79C2075.92 193 2098.44 210.835 2120.94 240.785L2237.14 397.462C2259.65 427.467 2268.37 455.249 2268.37 498.589C2268.37 541.929 2259.65 568.559 2237.14 599.702L2120.94 756.393C2098.44 787.509 2075.92 804.165 2041.79 804.165H1658.33V681.937H2127.53C2156.58 681.937 2181.27 646.376 2181.27 601.925V559.696H1658.38V437.469H2181.27V395.24C2181.27 350.788 2156.58 315.241 2127.53 315.241Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+@font-face {
+  font-family: "WE3 Ease";
+  src: url("https://framerusercontent.com/assets/WpqhWNiLpKOY0NF4TYpysi6lMU.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  --ink: #141414; --graphite: #3F3F3F; --grey: #A0A0A0; --mist: #DDDDDD; --fog: #ECECEC; --paper: #FBFBFB;
+  --blue: #2C6AFC; --blue-500: #5486FA; --blue-400: #87A9F7; --blue-300: #C0D2FC; --blue-200: #E2EBFE; --blue-100: #EFF4FF;
+  --bg: var(--paper); --text: var(--ink); --text-2: var(--graphite); --text-3: var(--graphite);
+  --faint: var(--grey); --line: var(--mist); --surface: var(--fog);
+  --accent: var(--blue); --accent-hover: var(--blue-500); --accent-text: var(--blue);
+  --accent-soft: var(--blue-100); --accent-soft-2: var(--blue-200); --accent-line: var(--blue-300);
+  --bar-soft: var(--blue-300); --on-accent: var(--paper); --header-bg: rgba(251,251,251,.86);
+  --font: "WE3 Ease","Nunito Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap: 1160px; --pad: clamp(20px,4.5vw,56px); --bar-h: 120px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: var(--ink); --text: #FFFFFF; --text-2: var(--mist); --text-3: var(--grey); --faint: var(--graphite);
+  --line: var(--graphite); --surface: rgba(63,63,63,.45);
+  --accent-text: var(--blue-400); --accent-soft: rgba(44,106,252,.14); --accent-soft-2: rgba(84,134,250,.26);
+  --accent-line: rgba(135,169,247,.5); --bar-soft: rgba(84,134,250,.38); --header-bg: rgba(20,20,20,.86);
+  color-scheme: dark;
+}
+
+*,*::before,*::after { box-sizing: border-box; }
+:root { padding-top: env(safe-area-inset-top,0px); }
+html { scroll-padding-top: calc(env(safe-area-inset-top,0px) + 84px); scroll-padding-bottom: var(--bar-h); -webkit-text-size-adjust: 100%; }
+body { margin:0; background:var(--bg); color:var(--text-2); font-family:var(--font); font-size:17px; line-height:1.58; -webkit-font-smoothing:antialiased; padding-bottom:var(--bar-h); transition:background-color .25s ease,color .25s ease; }
+svg { max-width:100%; }
+a { color:var(--accent-text); text-underline-offset:3px; }
+strong { color:var(--text); font-weight:600; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+.wrap { max-width:var(--wrap); margin:0 auto; padding-left:var(--pad); padding-right:var(--pad); }
+h1,h2,h3 { font-weight:400; margin:0; color:var(--text); }
+p { margin:0 0 1em; }
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* Header */
+body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--header-bg); }
+.site-head { position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--header-bg); -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px); border-bottom:1px solid transparent; transition:border-color .2s ease; }
+.site-head.scrolled { border-bottom-color:var(--line); }
+.site-head .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; gap:16px; }
+.lockup { display:flex; align-items:center; gap:14px; min-width:0; color:var(--text); }
+.lockup .x { color:var(--faint); font-size:18px; line-height:1; }
+.lockup a { color:inherit; display:block; line-height:0; border-radius:4px; }
+.we3-mark { height:20px; width:auto; display:block; color:var(--text); transition:color .25s ease; }
+.ht-mark { font-family:var(--font); font-size:15px; font-weight:700; color:var(--text); letter-spacing:-0.03em; line-height:1; white-space:nowrap; transition:color .25s ease; }
+.ht-mark em { font-style:normal; font-weight:400; opacity:.7; }
+.theme-switch { appearance:none; border:0; background:transparent; padding:4px; margin:-4px; cursor:pointer; border-radius:999px; }
+.theme-switch .track { position:relative; display:block; width:44px; height:26px; border-radius:999px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); transition:background-color .25s ease; }
+.theme-switch .knob { position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:var(--paper); color:var(--ink); box-shadow:0 1px 2px rgba(20,20,20,.2); display:grid; place-items:center; transition:transform .25s cubic-bezier(.3,.7,.2,1),background-color .25s ease; }
+.theme-switch .knob svg { width:12px; height:12px; }
+.theme-switch .moon { display:none; }
+.theme-switch[aria-checked="true"] .track { background:var(--accent); box-shadow:none; }
+.theme-switch[aria-checked="true"] .knob { transform:translateX(18px); background:var(--ink); color:var(--paper); }
+.theme-switch[aria-checked="true"] .sun { display:none; }
+.theme-switch[aria-checked="true"] .moon { display:block; }
+
+/* Hero */
+.hero { padding-top:clamp(56px,11vw,136px); padding-bottom:clamp(48px,8vw,96px); }
+.hero .for { color:var(--text-3); font-size:16px; margin-bottom:28px; }
+.hero h1 { font-size:clamp(2.5rem,6.6vw,5.4rem); line-height:1.02; letter-spacing:-0.035em; max-width:17ch; }
+.hero .lede { margin-top:32px; max-width:34em; font-size:clamp(1.05rem,1.6vw,1.22rem); line-height:1.5; }
+.facts { margin:clamp(48px,7vw,80px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); }
+.facts div { padding:18px 20px 0 0; }
+.facts dt { color:var(--text-3); font-size:14px; }
+.facts dd { margin:4px 0 0; font-size:clamp(1.1rem,1.8vw,1.4rem); letter-spacing:-0.01em; color:var(--text); }
+
+/* Sections */
+section { padding:clamp(56px,9vw,112px) 0; border-top:1px solid var(--line); }
+.split { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:clamp(24px,5vw,72px); }
+.split > .side h2 { position:sticky; top:104px; }
+.fit-side .stick { position:sticky; top:104px; }
+.split > .fit-side h2 { position:static; }
+.shots { position:absolute; top:-10px; left:-6px; margin:0; width:min(320px,100%,calc((100vh - 104px - var(--bar-h) - 24px) * 0.4615)); aspect-ratio:1170/2535; pointer-events:none; z-index:2; }
+.shots img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:22px; box-shadow:0 1px 2px rgba(20,20,20,.12),0 18px 48px rgba(20,20,20,.22); opacity:0; transform:translateY(8px) scale(.98); transition:opacity .22s ease,transform .3s cubic-bezier(.3,.7,.2,1); }
+.shots img.on { opacity:1; transform:none; }
+.ref { text-decoration:underline dashed var(--blue-400); text-decoration-thickness:2px; text-underline-offset:4px; cursor:default; border-radius:2px; transition:text-decoration-color .15s ease,color .15s ease; }
+.ref:hover,.ref:focus-visible,.ref.on { text-decoration-color:var(--accent); color:var(--text); }
+h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025em; }
+.intro { max-width:36em; font-size:1.08rem; margin:0; }
+
+/* Callouts */
+.callout { margin:4px 0 1.1em; padding:14px 18px 15px; background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:0 12px 12px 0; color:var(--text); max-width:40em; }
+.callout .c-label { display:block; font-size:13px; font-weight:600; color:var(--accent-text); margin-bottom:3px; }
+.callout p { margin:0; }
+.body > :last-child { margin-bottom:0; }
+
+/* Fit */
+.fit article { padding:26px 0; border-top:1px solid var(--line); }
+.fit article:first-child { border-top:0; padding-top:4px; }
+.fit h3 { font-size:1.35rem; letter-spacing:-0.015em; line-height:1.25; margin-bottom:10px; }
+.fit p { max-width:38em; margin:0 0 .6em; }
+.fit p:last-child { margin-bottom:0; }
+.fit .fit-lead { font-size:clamp(1.3rem,2.2vw,1.65rem); line-height:1.3; letter-spacing:-0.015em; color:var(--text); margin-bottom:16px; }
+.fit ul { padding-left:1.1em; margin:8px 0 0; max-width:38em; }
+.fit li { margin-bottom:6px; }
+
+/* Approach list */
+.approach-list { list-style:none; padding:0; margin:14px 0 0; counter-reset:app; }
+.approach-list li { counter-increment:app; display:grid; grid-template-columns:1.8rem 1fr; gap:6px; margin-bottom:10px; }
+.approach-list li::before { content:counter(app); color:var(--accent-text); font-variant-numeric:tabular-nums; padding-top:1px; }
+
+/* Core steps */
+.steps { list-style:none; margin:40px 0 0; padding:0; }
+.step { display:grid; grid-template-columns:3.4rem minmax(0,1fr); column-gap:16px; padding:30px 0 34px; border-top:1px solid var(--line); }
+.step .num { font-size:1.7rem; line-height:1.1; letter-spacing:-0.03em; color:var(--accent-text); font-variant-numeric:tabular-nums; }
+.title { font-size:1.4rem; line-height:1.2; letter-spacing:-0.015em; }
+.sum { color:var(--text); font-size:1.05rem; margin:6px 0 14px; max-width:40em; }
+.s-main .body { max-width:40em; }
+.body ul { margin:0 0 1em; padding-left:1.1em; }
+.body ul.cols { columns:2; column-gap:32px; }
+.body li { margin-bottom:4px; break-inside:avoid; }
+.body h4 { font-size:1rem; font-weight:600; color:var(--text); margin:1.4em 0 0.4em; letter-spacing:-0.01em; }
+.body h4:first-child { margin-top:0; }
+
+/* Future scope teasers */
+.options { margin-top:40px; }
+.option { display:grid; grid-template-columns:3.4rem minmax(0,1fr); column-gap:16px; padding:30px 0 34px; border-top:1px solid var(--line); }
+.option .letter { font-size:1.7rem; line-height:1.1; letter-spacing:-0.02em; color:var(--accent-text); }
+.option.teaser { opacity:.55; }
+.phase-badge { display:inline-flex; align-items:center; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.03em; background:var(--surface); color:var(--text-3); box-shadow:inset 0 0 0 1px var(--line); margin-bottom:12px; }
+
+/* Timeline */
+.legend { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:14px; color:var(--text-3); margin:32px 0 0; padding:0; list-style:none; }
+.legend li { display:inline-flex; align-items:center; gap:8px; }
+.legend i { width:22px; height:10px; border-radius:3px; display:inline-block; }
+.legend .l-firm { background:var(--accent); }
+.legend .l-soft { background:var(--bar-soft); }
+.legend .l-break { background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); }
+.scroll-x { overflow-x:auto; margin-top:8px; padding:34px 0 32px; -webkit-overflow-scrolling:touch; }
+.gantt { --lab:260px; min-width:900px; font-size:14px; }
+.g-row { display:grid; grid-template-columns:var(--lab) 1fr; align-items:center; height:32px; position:relative; }
+.g-row.g-sep { margin-top:14px; }
+.g-head { height:30px; color:var(--text-3); font-size:13px; }
+.g-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:14px; color:var(--text); }
+.g-label b { font-weight:400; color:var(--accent-text); display:inline-block; width:2em; }
+.g-track { position:relative; height:100%; }
+.weeks span { position:absolute; top:6px; white-space:nowrap; padding-left:6px; border-left:1px solid var(--line); line-height:1.2; }
+.g-body { position:relative; }
+.g-body .g-track { background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%); }
+.bar { position:absolute; top:9px; height:14px; }
+.bar.soft { background:var(--bar-soft); border-radius:7px; }
+.bar.firm { background:var(--accent); border-radius:5px; }
+.g-marker { position:absolute; top:-4px; bottom:0; pointer-events:none; }
+.g-marker > span { position:absolute; bottom:-24px; left:0; white-space:nowrap; font-size:12.5px; color:var(--accent-text); font-weight:600; }
+.g-marker.break-band { background:var(--fog); border-left:1px solid var(--line); border-right:1px solid var(--line); }
+:root[data-theme="dark"] .g-marker.break-band { background:rgba(63,63,63,.25); }
+.g-marker.start { width:0; border-left:1.5px solid var(--text); }
+.g-marker.start > span { color:var(--text); bottom:auto; top:-26px; transform:translateX(-50%); background:var(--bg); padding:0 6px; }
+.timeline-notes { margin-top:40px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.timeline-notes h3 { font-size:1.1rem; margin-bottom:6px; letter-spacing:-0.01em; }
+.timeline-notes p { font-size:15px; margin:0; }
+
+/* Next */
+.next ol { list-style:none; counter-reset:n; padding:0; margin:0 0 36px; }
+.next li { counter-increment:n; display:grid; grid-template-columns:2.4rem 1fr; padding:16px 0; border-top:1px solid var(--line); font-size:1.1rem; color:var(--text); }
+.next li:first-child { border-top:0; padding-top:4px; }
+.next li::before { content:counter(n); color:var(--accent-text); }
+.cta { display:inline-flex; align-items:center; text-decoration:none; background:var(--accent); color:var(--paper); padding:14px 22px; border-radius:999px; font-size:16px; font-weight:600; transition:background-color .15s ease; }
+.cta:hover { background:var(--accent-hover); }
+.ctas { display:flex; flex-wrap:wrap; gap:12px; }
+.cta.secondary { background:transparent; color:var(--accent-text); box-shadow:inset 0 0 0 1.5px var(--accent); }
+.cta.secondary:hover { background:var(--accent-soft); }
+.foot { padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3); font-size:14px; }
+.foot .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+
+/* Sticky price bar */
+.pricebar { position:fixed; left:0; right:0; bottom:0; z-index:25; background:var(--header-bg); -webkit-backdrop-filter:saturate(1.4) blur(16px); backdrop-filter:saturate(1.4) blur(16px); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom,0px); }
+.pb-row { display:flex; align-items:center; gap:12px 28px; padding-top:12px; }
+.pb-pkgs { display:flex; gap:6px; overflow-x:auto; flex:1; min-width:0; scrollbar-width:none; padding:2px; }
+.pb-pkgs::-webkit-scrollbar { display:none; }
+.pkg { appearance:none; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; border:0; border-radius:12px; padding:8px 14px 9px; background:transparent; color:var(--text); box-shadow:inset 0 0 0 1px var(--line); display:flex; flex-direction:column; gap:1px; transition:background-color .15s ease,box-shadow .15s ease; }
+.pkg:hover { box-shadow:inset 0 0 0 1px var(--accent-line); }
+.pkg[aria-checked="true"] { background:var(--accent); color:var(--on-accent); box-shadow:none; }
+.pkg[aria-checked="true"] .p-price { color:var(--on-accent); opacity:.85; }
+.pkg.locked { opacity:.4; cursor:not-allowed; pointer-events:none; }
+.pkg .p-name { font-size:15px; line-height:1.2; }
+.pkg .p-price { font-size:13px; color:var(--text-3); }
+.pb-est { text-align:right; flex:none; }
+.pb-est .e-label { font-size:13px; color:var(--text-3); display:block; }
+.pb-est .e-price { font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.05; letter-spacing:-0.02em; color:var(--text); }
+.pb-note { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:4px 32px; font-size:13px; color:var(--text-3); padding-top:8px; padding-bottom:12px; }
+.pb-note .pb-disc { grid-column:2; text-align:right; white-space:nowrap; }
+
+/* Responsive */
+@media (max-width:980px) {
+  .timeline-notes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  body { font-size:16px; }
+  .split { grid-template-columns:1fr; }
+  .split > .side h2 { position:static; }
+  .fit-side .stick { position:static; }
+  .shots { display:none; }
+  .facts { grid-template-columns:1fr; }
+  .facts div { padding:14px 0; border-bottom:1px solid var(--line); }
+  .step,.option { grid-template-columns:2.4rem minmax(0,1fr); }
+  .body ul.cols { columns:1; }
+  .lockup { gap:10px; }
+  .we3-mark { height:16px; }
+  .pb-row { flex-wrap:wrap; }
+  .pb-pkgs { order:2; flex-basis:100%; }
+  .pb-est { order:1; text-align:left; display:flex; align-items:baseline; gap:10px; }
+  .pb-note { grid-template-columns:1fr; }
+  .pb-note .pb-disc { grid-column:1; text-align:left; white-space:normal; }
+  .timeline-notes { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; } }
+@media print {
+  body { padding-bottom:0; }
+  .site-head { position:static; }
+  .pricebar { position:static; }
+  .step,.option { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="lockup">
+      <a href="https://www.we3.co" aria-label="WE3">
+        <svg class="we3-mark" role="img" aria-label="WE3" viewBox="285 193 1984 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2127.53 315.241H1658.33V193H2041.79C2075.92 193 2098.44 210.835 2120.94 240.785L2237.14 397.462C2259.65 427.467 2268.37 455.249 2268.37 498.589C2268.37 541.929 2259.65 568.559 2237.14 599.702L2120.94 756.393C2098.44 787.509 2075.92 804.165 2041.79 804.165H1658.33V681.937H2127.53C2156.58 681.937 2181.27 646.376 2181.27 601.925V559.696H1658.38V437.469H2181.27V395.24C2181.27 350.788 2156.58 315.241 2127.53 315.241Z" fill="currentColor"/>
+          <path d="M617.557 288.416C609.275 298.188 599.26 303.074 587.513 303.074C599.251 303.074 609.266 308.161 617.557 318.336C625.838 328.485 630.246 341.247 629.994 354.344C630.253 367.446 625.845 380.214 617.557 390.366C609.275 400.549 599.26 405.637 587.513 405.628C599.251 405.628 609.266 410.509 617.557 420.272C625.848 430.035 629.994 441.837 629.994 455.677C630.253 468.779 625.845 481.547 617.557 491.699C609.275 501.882 599.26 506.969 587.513 506.96C599.251 506.96 609.266 512.048 617.557 522.222C625.838 532.372 630.246 545.133 629.994 558.23C629.994 572.079 625.848 583.881 617.557 593.635C609.266 603.389 599.251 608.275 587.513 608.293C599.251 608.293 609.266 613.381 617.557 623.555C625.841 633.708 630.249 646.475 629.994 659.577C629.749 672.76 634.356 685.574 642.938 695.585C651.577 705.769 661.765 710.856 673.502 710.846C685.24 710.837 695.428 705.75 704.067 695.585C712.643 685.571 717.249 672.759 717.011 659.577C716.755 672.675 721.163 685.437 729.448 695.585C737.73 705.769 747.745 710.856 759.492 710.846C747.745 710.846 737.73 715.728 729.448 725.491C721.166 735.254 717.02 747.06 717.011 760.91C717.249 774.092 712.643 786.904 704.067 796.918C695.428 807.111 685.24 812.198 673.502 812.18C661.765 812.161 651.577 807.074 642.938 796.918C634.356 786.907 629.749 774.093 629.994 760.91C629.994 747.069 625.848 735.264 617.557 725.491C609.266 715.719 599.251 710.837 587.513 710.846C575.766 710.846 565.578 715.728 556.949 725.491C548.319 735.254 544.005 747.06 544.005 760.91C544.242 774.092 539.637 786.904 531.06 796.918C522.403 807.111 512.215 812.198 500.496 812.18C488.777 812.161 478.762 807.074 470.453 796.918C462.163 786.773 457.754 774.008 458.016 760.91C458.253 774.092 453.648 786.904 445.071 796.918C436.414 807.111 426.226 812.198 414.507 812.18C402.788 812.161 392.599 807.074 383.942 796.918C375.36 786.907 370.754 774.093 370.998 760.91C370.998 747.069 366.852 735.264 358.561 725.491C350.27 715.719 340.256 710.837 328.518 710.846C316.762 710.846 306.574 705.759 297.953 695.585C289.371 685.574 284.765 672.76 285.009 659.577C284.773 646.391 289.378 633.575 297.953 623.555C306.574 613.381 316.762 608.293 328.518 608.293C316.762 608.293 306.574 603.407 297.953 593.635C289.333 583.863 285.018 572.061 285.009 558.23C284.775 545.048 289.38 532.238 297.953 522.222C306.574 512.048 316.762 506.96 328.518 506.96C316.762 506.96 306.574 501.873 297.953 491.699C289.374 481.681 284.768 468.864 285.009 455.677C285.009 441.855 289.324 430.053 297.953 420.272C306.583 410.491 316.771 405.609 328.518 405.628C316.762 405.628 306.574 400.54 297.953 390.366C289.374 380.348 284.768 367.531 285.009 354.344C284.775 341.162 289.38 328.351 297.953 318.336C306.574 308.161 316.762 303.074 328.518 303.074C316.762 303.074 306.574 298.188 297.953 288.416C289.333 278.644 285.018 266.842 285.009 253.011C284.775 239.829 289.38 227.019 297.953 217.003C306.574 206.828 316.762 201.741 328.518 201.741C340.274 201.741 350.288 206.828 358.561 217.003C366.837 227.156 371.244 239.915 370.998 253.011C370.998 266.86 375.313 278.662 383.942 288.416C392.572 298.17 402.76 303.056 414.507 303.074C402.751 303.074 392.563 308.161 383.942 318.336C375.369 328.351 370.764 341.162 370.998 354.344C370.757 367.531 375.363 380.348 383.942 390.366C392.572 400.549 402.76 405.637 414.507 405.628C402.751 405.628 392.563 410.509 383.942 420.272C375.322 430.035 371.007 441.837 370.998 455.677C370.757 468.864 375.363 481.681 383.942 491.699C392.572 501.882 402.76 506.969 414.507 506.96C402.751 506.96 392.563 512.048 383.942 522.222C375.369 532.238 370.764 545.048 370.998 558.23C370.998 572.079 375.313 583.881 383.942 593.635C392.572 603.389 402.76 608.275 414.507 608.293C402.751 608.293 392.563 613.381 383.942 623.555C375.367 633.575 370.762 646.391 370.998 659.577C370.754 672.76 375.36 685.574 383.942 695.585C392.572 705.769 402.76 710.856 414.507 710.846C426.254 710.837 436.442 705.75 445.071 695.585C453.648 685.571 458.253 672.759 458.016 659.577C457.754 672.676 462.163 685.44 470.453 695.585C478.735 705.769 488.749 710.856 500.496 710.846C512.243 710.837 522.431 705.75 531.06 695.585C539.637 685.571 544.242 672.759 544.005 659.577C544.234 646.392 539.63 633.578 531.06 623.555C522.403 613.381 512.215 608.293 500.496 608.293C512.233 608.293 522.422 603.407 531.06 593.635C539.699 583.863 544.014 572.061 544.005 558.23C544.232 545.049 539.628 532.241 531.06 522.222C522.367 512.057 512.179 506.974 500.496 506.974C512.233 506.974 522.422 501.887 531.06 491.713C539.634 481.692 544.239 468.877 544.005 455.691C544.005 441.869 539.69 430.067 531.06 420.286C522.431 410.504 512.243 405.623 500.496 405.641C512.233 405.641 522.422 400.554 531.06 390.379C539.634 380.359 544.239 367.544 544.005 354.358C544.232 341.177 539.628 328.368 531.06 318.349C522.403 308.175 512.215 303.088 500.496 303.088C512.233 303.088 522.422 298.202 531.06 288.43C539.699 278.657 544.014 266.856 544.005 253.025C543.771 239.843 548.376 227.032 556.949 217.017C565.587 206.842 575.776 201.755 587.513 201.755C599.251 201.755 609.266 206.842 617.557 217.017C625.838 227.166 630.246 239.927 629.994 253.025C629.994 266.865 625.848 278.662 617.557 288.416Z" fill="currentColor"/>
+          <path d="M1583 317.233L988 346.773V222.541L1583 193V317.233ZM1583 376.328V502.5L988 472.945V346.773L1583 376.328ZM1583 628.672L988 658.213V532.124L1583 502.57V628.672ZM1583 812L988 782.445V658.213L1583 687.782V812Z" fill="currentColor"/>
+        </svg>
+      </a>
+      <span class="x" aria-hidden="true">×</span>
+      <span class="ht-mark">Hello<em>Trade</em></span>
+    </div>
+    <button class="theme-switch" type="button" role="switch" aria-checked="false" id="themeSwitch" aria-label="Night mode">
+      <span class="track"><span class="knob">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+      </span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="for">A brand evolution proposal from WE3 for HelloTrade · December 2026</p>
+    <h1>How we'd evolve the HelloTrade brand</h1>
+    <p class="lede">HelloTrade has moved from an early thesis to a live product faster than its brand could keep up. The identity was built for a mainstream retail audience — but your users turned out to be sophisticated Web3 and Web2.5 traders, starting in Asia. So the brand reads friendlier and cheaper than the product behind it. <strong>This document outlines an eight-week Phase 01 scope</strong> to fix the foundation and put it to work before your fundraise.</p>
+    <dl class="facts">
+      <div><dt>Target start</dt><dd>14 December 2026</dd></div>
+      <div><dt>Phase 01 duration</dt><dd>8 weeks</dd></div>
+      <div><dt>Investor materials ready</dt><dd>February 2027</dd></div>
+    </dl>
+  </div>
+
+  <section id="fit">
+    <div class="wrap split">
+      <div class="side fit-side">
+        <div class="stick">
+          <h2>WE3</h2>
+          <figure class="shots" aria-hidden="true">
+            <img data-shot="hyperliquid" src="https://framerusercontent.com/images/XIxrqqhqMWOrM0iY6aCtfUCX2k.png?width=1170&height=2535" alt="Hyperliquid" loading="lazy" decoding="async">
+            <img data-shot="legend" src="https://framerusercontent.com/images/jnCGzzcd3eNo4Z1qF4uUKnPPzF0.webp?scale-down-to=2048&width=1170&height=2535" alt="Legend" loading="lazy" decoding="async">
+            <img data-shot="fomo" src="https://framerusercontent.com/images/i5gqgTl3Xx12tuhQT9Vcq7DOj4.png?scale-down-to=2048&width=1179&height=2535" alt="Fomo" loading="lazy" decoding="async">
+            <img data-shot="ef" src="https://framerusercontent.com/images/ZRT5BVHojnO5oJQ16sSMZnFvRU.webp?scale-down-to=2048&width=1179&height=2535" alt="Ethereum Foundation" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+      <div class="fit">
+        <article class="fit-intro">
+          <p class="fit-lead">WE3 is a global collective of senior designers, strategists and writers. We build brands for crypto and fintech products — from perp trading platforms to the infrastructure behind them, and for teams taking crypto to a mainstream audience.</p>
+          <p>We are strategic partners who do the work ourselves, not consultants who hand over slides. WE3 grew out of work with IDEO CoLab Ventures and has been running since 2020.</p>
+        </article>
+        <article>
+          <h3>We know your power users.</h3>
+          <p>We've designed for <span class="ref" data-ref="hyperliquid" tabindex="0">Hyperliquid</span> and <span class="ref" data-ref="legend" tabindex="0">Legend.trade</span> — products judged by traders on execution, liquidity and trust. We've also worked with <span class="ref" data-ref="ef" tabindex="0">the Ethereum Foundation</span>, Espresso Systems and Avara, so credible-in-a-sea-of-degen is familiar territory. <strong>We won't need onboarding.</strong></p>
+        </article>
+        <article>
+          <h3>Strategy and production in one team.</h3>
+          <p>The people who write your narrative also design the system and animate it, so the brand doesn't drift between hands. That's the problem you've had since the first identity — a studio produced assets without owning the strategy. <strong>We own both.</strong></p>
+        </article>
+        <article>
+          <h3>Our diagnosis.</h3>
+          <p>Your brand makes a good first impression, but it doesn't yet say what makes HelloTrade different — so it's forgettable. The brief, in your own words: <strong>credible in a sea of degen, premium for everyone, cutting-edge.</strong> Today the brand is inconsistent across touchpoints, leans on orange and photography, and isn't distinctive enough.</p>
+          <p>The readout at the end of Phase 01 will tell us whether you need a deeper rebuild. We've sketched what that would look like in the Future Scope section below.</p>
+        </article>
+        <article>
+          <h3>Our approach.</h3>
+          <p>We'll work in four moves:</p>
+          <ol class="approach-list">
+            <li><strong>Decide before we design.</strong> The audit tells us whether to evolve or overhaul, starting with the logo, so we don't polish assets on the wrong foundation.</li>
+            <li><strong>One narrative, four audiences.</strong> Messaging that works for a Web3 power trader and for someone coming from Robinhood or Revolut.</li>
+            <li><strong>A system, not a set of assets.</strong> Graphics, textures, motion and templates your team and your product designer can use without us.</li>
+            <li><strong>Built global, Asia first.</strong> Clean typography, cool Western aesthetic, legible across scripts.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scope">
+    <div class="wrap">
+      <div class="split">
+        <div class="side"><h2>Phase 01</h2></div>
+        <p class="intro">Three work streams, eight weeks. Everything in this section is included in Phase 01. <strong>None of it is optional or adjustable</strong> — this is the smallest scope that lets us deliver work we're proud of and that holds up at your fundraise.</p>
+      </div>
+      <ol class="steps">
+
+        <li class="step" id="step-1">
+          <span class="num" aria-hidden="true">1</span>
+          <div class="s-main">
+            <h3 class="title">Audit, positioning &amp; narrative</h3>
+            <p class="sum">We find out what's working, decide how far the brand should move, and give HelloTrade a story that holds across every audience and touchpoint.</p>
+            <div class="body">
+              <aside class="callout"><span class="c-label">Weeks 1–2 · starts 14 December</span><p>Kickoff in week one — remote by default, or in person if the team prefers. Everything in this stream informs every decision that follows.</p></aside>
+              <ul>
+                <li>Kickoff workshop (remote, or in person as an option)</li>
+                <li>Brand audit across website, app, social and internal materials, including your user feedback</li>
+                <li>Competitive scan: perp DEXs, consumer crypto apps and brokerages</li>
+                <li>Brand direction decision: evolve or overhaul, including a logo review</li>
+                <li>Narrative and positioning</li>
+                <li>Tone of voice guidelines</li>
+                <li>Narrative, voice and positioning alignment workshop</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" id="step-2">
+          <span class="num" aria-hidden="true">2</span>
+          <div class="s-main">
+            <h3 class="title">Identity evolution</h3>
+            <p class="sum">We turn the strategy into a flexible visual system that feels premium, distinctive and easy to use — by HelloTrade and by your in-house product designer.</p>
+            <div class="body">
+              <aside class="callout"><span class="c-label">Weeks 3–4 · from 5 January</span><p>Built on what we decided in Stream 01. The brand-to-product handoff at the end of this stream means your product designer can run with the system independently.</p></aside>
+              <ul>
+                <li>Colour system: tweaking the orange, adding complementary colours</li>
+                <li>Reviewed typography system</li>
+                <li>Graphic language: textures, patterns and general brand imagery</li>
+                <li>Art direction for imagery</li>
+                <li>Brand guidelines</li>
+                <li>Brand-to-product handoff: tokens and guidance for your in-house product designer</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li class="step" id="step-3">
+          <span class="num" aria-hidden="true">3</span>
+          <div class="s-main">
+            <h3 class="title">Launch kit</h3>
+            <p class="sum">The evolved brand across all your touchpoints — website, socials, investor materials and motion. Everything your team needs to run the brand at scale from day one.</p>
+            <div class="body">
+              <aside class="callout"><span class="c-label">Weeks 5–8 · from 19 January</span><p>Streams run in parallel across the four sub-tracks below. The investor deck and motion kit are timed to support your February fundraise conversations.</p></aside>
+
+              <h4>1 · Website</h4>
+              <ul>
+                <li>Waitlist page</li>
+                <li>Landing page structure and wireframes</li>
+                <li>Landing page design (up to 6 sections, desktop + mobile)</li>
+                <li>Landing page copy</li>
+              </ul>
+
+              <h4>2 · Socials</h4>
+              <ul>
+                <li>Profiles (pfp + banner) for X, LinkedIn and Discord</li>
+                <li>8 social post templates (Figma)</li>
+              </ul>
+
+              <h4>3 · Branded materials</h4>
+              <ul>
+                <li>Investor deck template (up to 12 slides) and a general slide template</li>
+                <li>Email header</li>
+                <li>VIP merch designs (up to 3 items)</li>
+              </ul>
+
+              <h4>4 · Motion</h4>
+              <ul>
+                <li>Animated logo intro and outro</li>
+                <li>Motion principles and transitions</li>
+                <li>UI animation kit for product demo videos</li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="split">
+        <div class="side"><h2>Timeline</h2></div>
+        <p class="intro">We start 14 December. Stream 01 runs through the Christmas break and wraps in early January. Streams 02 and 03 follow sequentially, with 03's four tracks running in parallel. <strong>Dates are a guide, not fixed.</strong></p>
+      </div>
+      <ul class="legend">
+        <li><i class="l-firm"></i>Planned</li>
+        <li><i class="l-soft"></i>Could move within</li>
+        <li><i class="l-break"></i>Holiday break</li>
+      </ul>
+      <div class="scroll-x">
+        <div class="gantt" role="img" aria-label="Phase 01 timeline from 14 December 2026 to 20 February 2027. Work Stream 01 runs weeks 1–2, Work Stream 02 runs weeks 3–4 after the holiday break, Work Stream 03 runs weeks 5–8.">
+          <div class="g-row g-head">
+            <span class="g-label"></span>
+            <span class="g-track weeks">
+              <span style="left:10%">Dec 21</span>
+              <span style="left:20%">Dec 28</span>
+              <span style="left:30%">Jan 4</span>
+              <span style="left:40%">Jan 11</span>
+              <span style="left:50%">Jan 18</span>
+              <span style="left:60%">Jan 25</span>
+              <span style="left:70%">Feb 1</span>
+              <span style="left:80%">Feb 8</span>
+              <span style="left:90%">Feb 15</span>
+            </span>
+          </div>
+          <div class="g-body">
+            <span class="g-marker break-band" style="left:calc(var(--lab) + (100% - var(--lab)) * 0.157);width:calc((100% - var(--lab)) * 0.114)"><span>Holiday break</span></span>
+            <span class="g-marker start" style="left:calc(var(--lab) + (100% - var(--lab)) * 0.007)"><span>Start 14 Dec</span></span>
+            <div class="g-row">
+              <span class="g-label"><b>01</b> Audit, positioning &amp; narrative</span>
+              <span class="g-track">
+                <span class="bar soft" style="left:0%;width:24%"></span>
+                <span class="bar firm" style="left:0%;width:17%"></span>
+              </span>
+            </div>
+            <div class="g-row g-sep">
+              <span class="g-label"><b>02</b> Identity evolution</span>
+              <span class="g-track">
+                <span class="bar soft" style="left:26%;width:26%"></span>
+                <span class="bar firm" style="left:29%;width:20%"></span>
+              </span>
+            </div>
+            <div class="g-row g-sep">
+              <span class="g-label"><b>3a</b> Website</span>
+              <span class="g-track">
+                <span class="bar soft" style="left:47%;width:34%"></span>
+                <span class="bar firm" style="left:50%;width:28%"></span>
+              </span>
+            </div>
+            <div class="g-row">
+              <span class="g-label"><b>3b</b> Socials</span>
+              <span class="g-track">
+                <span class="bar soft" style="left:47%;width:24%"></span>
+                <span class="bar firm" style="left:50%;width=20%"></span>
+              </span>
+            </div>
+            <div class="g-row">
+              <span class="g-label"><b>3c</b> Branded materials</span>
+              <span class="g-track">
+                <span class="bar soft" style="left:56%;width:25%"></span>
+                <span class="bar firm" style="left:60%;width:20%"></span>
+              </span>
+            </div>
+            <div class="g-row">
+              <span class="g-label"><b>3d</b> Motion</span>
+              <span class="g-track">
+                <span class="bar soft" style="left:65%;width:25%"></span>
+                <span class="bar firm" style="left:70%;width:20%"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-notes">
+        <div><h3>Week of 14 Dec</h3><p>Kickoff workshop, brand audit and competitive scan begin. Stream 01 is fully underway before the break.</p></div>
+        <div><h3>Dec 25 – Jan 3</h3><p>Holiday break. Async review and feedback on audit findings if the team is available; no meetings required.</p></div>
+        <div><h3>Week of 5 Jan</h3><p>Stream 02 opens with identity exploration, built on the audit and positioning locked in Stream 01.</p></div>
+        <div><h3>Week of 19 Jan</h3><p>Stream 03 launches across all four tracks in parallel. Investor deck and motion kit timed for Feb fundraise conversations.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="future-scope">
+    <div class="wrap">
+      <div class="split">
+        <div class="side"><h2>Future Scope</h2></div>
+        <div>
+          <p class="intro">Phase 01 gives HelloTrade a foundation. What comes next depends on what the audit tells us and where the fundraise lands. These two options sketch the most likely paths.</p>
+          <aside class="callout" style="margin-top:20px"><span class="c-label">Not included in Phase 01</span><p>Neither option below is part of this proposal. They are signposts — to help plan resource and timing, and to show how Phase 01 connects to a longer partnership.</p></aside>
+        </div>
+      </div>
+      <div class="options">
+
+        <article class="option teaser" id="opt-A">
+          <span class="letter" aria-hidden="true">A</span>
+          <div class="o-main">
+            <span class="phase-badge">Phase 02 · Option A</span>
+            <h3 class="title">Asia market research sprint</h3>
+            <p class="sum">An eight-week sprint to understand why active traders in Hong Kong and across Asia choose one trading app over another — and to redesign the brand where trust is decided.</p>
+            <div class="body">
+              <aside class="callout"><span class="c-label">8 weeks after Series-A fundraise · Fixed fee</span><p>We recommend starting here. It gives HelloTrade evidence before any longer commitment. Two rounds of research, 20–30 conversations in total, run alongside product changes tested in every cycle. The final two weeks support your engineers in building the changes.</p></aside>
+              <p><strong>Deliverables include:</strong></p>
+              <ul>
+                <li>A readout after each round, with findings and their implications</li>
+                <li>A resonance map showing what works in each market, and why</li>
+                <li>A voice and message guide, with examples in each market's language</li>
+                <li>A visual code guide covering colour, imagery and motion</li>
+                <li>A redesign of priority flows: sign-up and funding, first order, risk and fee disclosures, positions view</li>
+                <li>Build-ready spec for the final flows</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="option teaser" id="opt-B">
+          <span class="letter" aria-hidden="true">B</span>
+          <div class="o-main">
+            <span class="phase-badge">Phase 02 · Option B</span>
+            <h3 class="title">Research and iteration retainer</h3>
+            <p class="sum">A standing research and design function for HelloTrade. Available at the close of Option A as a three-month renewable retainer.</p>
+            <div class="body">
+              <aside class="callout"><span class="c-label">3 months, renewable · Fixed monthly fee</span><p>Each month includes one product research cycle (six participants over four working days, with a readout), design changes between cycles, a monthly brand guardrail review and a quarterly brand health check.</p></aside>
+              <p>Over the first three months we would run the full Asia discovery, a second round of testing and two brand iterations — then hand the guidelines and design tokens to HelloTrade's in-house designer.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="next">
+    <div class="wrap split">
+      <div class="side"><h2>Next steps</h2></div>
+      <div>
+        <ol>
+          <li>Share existing brand materials, references and pain points with the WE3 team.</li>
+          <li>Review the Phase 01 scope and confirm it covers your fundraise timeline.</li>
+          <li>Align on the kickoff date — target is 14 December, we can move a few days either way.</li>
+          <li>Sign the contract and let's get started.</li>
+        </ol>
+        <div class="ctas">
+          <a class="cta" href="mailto:gm@we3.co?subject=HelloTrade%20proposal">Email WE3</a>
+          <a class="cta secondary" href="https://www.we3.co" target="_blank" rel="noopener">we3.co</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>WE3, a global collective of designers, strategists and researchers.</span>
+    <span>Prices in EUR. Prepared for HelloTrade · December 2026 · v0.1 internal</span>
+  </div>
+</footer>
+
+<div class="pricebar" id="pricebar" role="region" aria-label="Package and estimate">
+  <div class="wrap pb-row">
+    <div class="pb-pkgs" role="radiogroup" aria-label="Package">
+      <button class="pkg" type="button" role="radio" aria-checked="true" data-pkg="phase1">
+        <span class="p-name">Phase 01</span>
+        <span class="p-price">8 weeks · …€ cash + equity</span>
+      </button>
+      <button class="pkg locked" type="button" role="radio" aria-checked="false" aria-disabled="true" data-pkg="phase2" tabindex="-1">
+        <span class="p-name">Phase 02</span>
+        <span class="p-price">Post Series-A</span>
+      </button>
+    </div>
+    <div class="pb-est" aria-live="polite">
+      <span class="e-label">Phase 01 total:</span>
+      <span class="e-price">… €</span>
+    </div>
+  </div>
+  <div class="wrap pb-note">
+    <span>Cash component + equity (SAFE). Optional add-ons quoted separately.</span>
+    <span class="pb-disc">Final scope aligned at kickoff.</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var TKEY = "we3-ht-theme";
+
+  /* Theme — lead with light */
+  var sw = document.getElementById("themeSwitch");
+  function isDark() { return root.getAttribute("data-theme") === "dark"; }
+  function syncSwitch() { sw.setAttribute("aria-checked", isDark() ? "true" : "false"); }
+  try { var saved = localStorage.getItem(TKEY); if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved); } catch (e) {}
+  syncSwitch();
+  sw.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(TKEY, next); } catch (e) {}
+    syncSwitch();
+  });
+
+  /* Scroll header border */
+  var head = document.querySelector(".site-head");
+  function onScroll() { head.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* Price bar height → body padding */
+  var bar = document.getElementById("pricebar");
+  function sizeBar() { root.style.setProperty("--bar-h", bar.offsetHeight + "px"); }
+  if (window.ResizeObserver) new ResizeObserver(sizeBar).observe(bar); sizeBar();
+
+  /* Portfolio shots crossfade */
+  var shots = document.querySelectorAll(".shots img");
+  var refs = document.querySelectorAll(".ref");
+  if (shots.length) shots[0].classList.add("on");
+  function activateShot(key) {
+    shots.forEach(function (img) { img.classList.toggle("on", img.dataset.shot === key); });
+  }
+  refs.forEach(function (ref) {
+    ref.addEventListener("mouseenter", function () { activateShot(this.dataset.ref); this.classList.add("on"); });
+    ref.addEventListener("mouseleave", function () { this.classList.remove("on"); });
+    ref.addEventListener("focus",      function () { activateShot(this.dataset.ref); this.classList.add("on"); });
+    ref.addEventListener("blur",       function () { this.classList.remove("on"); });
+  });
+})();
+</script>
+</body>
+</html>
