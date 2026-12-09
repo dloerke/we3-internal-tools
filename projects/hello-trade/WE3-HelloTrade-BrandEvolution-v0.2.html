@@ -169,6 +169,10 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
 .foot { padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3); font-size:14px; }
 .foot .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
 
+/* Equity visibility */
+.equity-only { display:inline; }
+.no-equity .equity-only { display:none; }
+
 /* Hero package list */
 .pkg-intro-list { margin:20px 0 0; padding-left:1.1em; font-size:clamp(1.05rem,1.6vw,1.22rem); line-height:1.5; max-width:34em; }
 .pkg-intro-list li { margin-bottom:8px; }
@@ -611,14 +615,14 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
         <div class="callout">
           <span class="c-label">Total fee</span>
           <p>A <strong>cash component</strong> of … €&thinsp;*<br>
-          An <strong>equity (SAFE) component</strong> of … €&thinsp;**<br>
+          <span class="equity-only">An <strong>equity (SAFE) component</strong> of … €&thinsp;**<br></span>
           Optional add-ons are quoted separately and added to the cash fee if selected.</p>
         </div>
         <div class="callout" style="margin-top:16px">
           <span class="c-label">Payment schedule</span>
           <p><strong>50% of the cash portion</strong> (… €) is due upfront upon contract signature.<br>
           The remaining 50% is due upon project completion.<br>
-          The equity (SAFE) is issued under a separate agreement signed together with the contract.</p>
+          <span class="equity-only">The equity (SAFE) is issued under a separate agreement signed together with the contract.</span></p>
         </div>
         <div class="comp-notes">
           <ol>
@@ -629,12 +633,12 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
         </div>
         <details style="margin-top:clamp(28px,4vw,48px); border-top:1px solid var(--line); padding-top:24px;">
           <summary style="cursor:pointer; color:var(--text-3); font-size:14px; list-style:none">
-            * Cash component notes &amp; ** equity (SAFE) component notes
+            * Cash component notes<span class="equity-only"> &amp; ** equity (SAFE) component notes</span>
           </summary>
           <div style="margin-top:16px; font-size:15px; color:var(--text-3); line-height:1.6">
             <p><strong style="color:var(--text)">* Cash component</strong><br>
             The cash portion will be invoiced in Euros (€). It can be paid in cash or in an equivalent value in USD, USDC, or another MiCA-compliant stablecoin. For conversions, Central Bank of Estonia rates will be used at the time of invoicing. If paid in USD or USDC, a surcharge of 1.5% applies. The chosen stablecoin or currency must be mutually agreed upon before payment.</p>
-            <p><strong style="color:var(--text)">** Equity (SAFE) component</strong><br>
+            <p class="equity-only"><strong style="color:var(--text)">** Equity (SAFE) component</strong><br>
             The equity (SAFE) component's terms are set out in a separate agreement between HelloTrade and WE3.</p>
           </div>
         </details>
@@ -737,6 +741,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
         if (pbDesc) pbDesc.textContent = b.dataset.desc || '';
       }
     });
+    document.body.classList.toggle('no-equity', panelId === 'panel-core');
   }
 
   pkgBtns.forEach(function (btn) {
