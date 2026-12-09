@@ -165,15 +165,17 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
 .timeline-notes p { font-size:15px; margin:0; }
 
 /* Next */
+#next { background:var(--accent-soft); border-top-color:var(--accent-line); }
 .next ol { list-style:none; counter-reset:n; padding:0; margin:0 0 36px; }
-.next li { counter-increment:n; display:grid; grid-template-columns:2.4rem 1fr; padding:16px 0; border-top:1px solid var(--line); font-size:1.1rem; color:var(--text); }
+.next li { counter-increment:n; display:grid; grid-template-columns:2.4rem 1fr; padding:16px 0; border-top:1px solid var(--accent-line); font-size:1.1rem; color:var(--text); }
 .next li:first-child { border-top:0; padding-top:4px; }
 .next li::before { content:counter(n); color:var(--accent-text); }
 .cta { display:inline-flex; align-items:center; text-decoration:none; background:var(--accent); color:var(--paper); padding:14px 22px; border-radius:0; font-size:16px; font-weight:600; transition:background-color .15s ease; }
 .cta:hover { background:var(--accent-hover); }
+.cta-lg { padding:18px 36px; font-size:18px; }
 .ctas { display:flex; flex-wrap:wrap; gap:12px; }
 .cta.secondary { background:transparent; color:var(--accent-text); box-shadow:inset 0 0 0 1.5px var(--accent); border-radius:0; }
-.cta.secondary:hover { background:var(--accent-soft); }
+.cta.secondary:hover { background:var(--accent-soft-2); }
 .foot { padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3); font-size:14px; }
 .foot .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
 
@@ -574,8 +576,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
           <li>Sign the contract and let's get started.</li>
         </ol>
         <div class="ctas">
-          <a class="cta" href="mailto:gm@we3.co?subject=HelloTrade%20proposal">Email WE3</a>
-          <a class="cta secondary" href="https://www.we3.co" target="_blank" rel="noopener">we3.co</a>
+          <a class="cta cta-lg" href="mailto:gm@we3.co?subject=HelloTrade%20proposal">Contact us</a>
         </div>
       </div>
     </div>
