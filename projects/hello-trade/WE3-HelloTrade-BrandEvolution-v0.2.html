@@ -194,10 +194,40 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
 .pb-note { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:4px 32px; font-size:13px; color:var(--text-3); padding-top:8px; padding-bottom:12px; }
 .pb-note .pb-disc { grid-column:2; text-align:right; white-space:nowrap; }
 
+/* Timeline */
+.legend { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:14px; color:var(--text-3); margin:32px 0 0; padding:0; list-style:none; }
+.legend li { display:inline-flex; align-items:center; gap:8px; }
+.legend i { width:22px; height:10px; border-radius:3px; display:inline-block; }
+.legend .l-firm { background:var(--accent); }
+.legend .l-soft { background:var(--bar-soft); }
+.legend .l-break { background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); }
+.scroll-x { overflow-x:auto; margin-top:8px; padding:34px 0 32px; -webkit-overflow-scrolling:touch; }
+.gantt { --lab:220px; min-width:800px; font-size:14px; }
+.g-row { display:grid; grid-template-columns:var(--lab) 1fr; align-items:center; height:32px; position:relative; }
+.g-head { height:30px; color:var(--text-3); font-size:13px; }
+.g-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:14px; color:var(--text); }
+.g-track { position:relative; height:100%; }
+.weeks span { position:absolute; top:6px; white-space:nowrap; padding-left:6px; border-left:1px solid var(--line); line-height:1.2; }
+.g-body { position:relative; }
+.g-body .g-track { background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%); }
+.bar { position:absolute; top:9px; height:14px; }
+.bar.soft { background:var(--bar-soft); border-radius:7px; }
+.bar.firm { background:var(--accent); border-radius:5px; }
+.g-marker { position:absolute; top:-4px; bottom:0; pointer-events:none; }
+.g-marker > span { position:absolute; bottom:-24px; left:0; white-space:nowrap; font-size:12.5px; color:var(--accent-text); font-weight:600; }
+.g-marker.break-band { background:var(--fog); border-left:1px solid var(--line); border-right:1px solid var(--line); }
+[data-theme="dark"] .g-marker.break-band { background:rgba(63,63,63,.25); }
+.g-marker.start { width:0; border-left:1.5px solid var(--text); }
+.g-marker.start > span { color:var(--text); bottom:auto; top:-26px; transform:translateX(-50%); background:var(--bg); padding:0 6px; }
+.timeline-notes { margin-top:40px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.timeline-notes h3 { font-size:1.1rem; margin-bottom:6px; letter-spacing:-0.01em; }
+.timeline-notes p { font-size:15px; margin:0; }
+
 /* Responsive */
 @media (max-width:980px) {
   .pkg-cards { grid-template-columns:1fr; }
   .comp-grid { grid-template-columns:1fr; }
+  .timeline-notes { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:760px) {
   body { font-size:16px; }
@@ -220,6 +250,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   .pb-note .pb-disc { grid-column:1; text-align:left; white-space:normal; }
   /* CTAs */
   .cta { font-size:18px; padding:14px 24px; }
+  .timeline-notes { grid-template-columns:1fr; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; } }
 @media print {
@@ -617,6 +648,181 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
     </div>
   </section>
 
+  <!-- Timeline -->
+  <section id="timeline">
+    <div class="wrap">
+      <div class="split">
+        <div class="side"><h2>Timeline</h2></div>
+        <p class="intro">We start 14 December. Work pauses from 23 December to 4 January. <strong>Dates are a guide, not fixed.</strong></p>
+      </div>
+      <ul class="legend">
+        <li><i class="l-firm"></i>Planned</li>
+        <li><i class="l-soft"></i>Could move within</li>
+        <li><i class="l-break"></i>Holiday break</li>
+      </ul>
+
+      <!-- Core: 4 work weeks, Dec 14 → Jan 25 (42 calendar days) -->
+      <div class="timeline-panel" id="tl-core" hidden>
+        <div class="scroll-x">
+          <div class="gantt" role="img" aria-label="Core timeline: 4 weeks from 14 December 2026 to 25 January 2027">
+            <div class="g-row g-head">
+              <span class="g-label"></span>
+              <span class="g-track weeks">
+                <span style="left:17%">Dec 21</span>
+                <span style="left:33%">Dec 28</span>
+                <span style="left:50%">Jan 4</span>
+                <span style="left:67%">Jan 11</span>
+                <span style="left:83%">Jan 18</span>
+              </span>
+            </div>
+            <div class="g-body">
+              <span class="g-marker break-band" style="left:calc(var(--lab) + (100% - var(--lab)) * 0.214);width:calc((100% - var(--lab)) * 0.286)"><span>Holiday break</span></span>
+              <span class="g-marker start" style="left:var(--lab)"><span>Start 14 Dec</span></span>
+              <div class="g-row">
+                <span class="g-label">01 · Audit &amp; brand direction</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:0%;width:21%"></span>
+                  <span class="bar firm" style="left:0%;width:17%"></span>
+                </span>
+              </div>
+              <div class="g-row">
+                <span class="g-label">02 · Identity evolution</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:50%;width:21%"></span>
+                  <span class="bar firm" style="left:52%;width:17%"></span>
+                </span>
+              </div>
+              <div class="g-row">
+                <span class="g-label">03 · Launch kit</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:64%;width:36%"></span>
+                  <span class="bar firm" style="left:67%;width:33%"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-notes">
+          <div><h3>Week of 14 Dec</h3><p>Kickoff workshop, brand audit and competitive scan begin.</p></div>
+          <div><h3>Dec 23 – Jan 4</h3><p>Holiday break. Async review of audit findings if the team is available.</p></div>
+          <div><h3>Week of 5 Jan</h3><p>Identity evolution begins, built on the audit and brand direction locked before the break.</p></div>
+          <div><h3>Week of 12 Jan</h3><p>Launch kit in production: website re-touch, socials and investor deck.</p></div>
+        </div>
+      </div>
+
+      <!-- Recommended: 8 work weeks, Dec 14 → Feb 22 (71 calendar days) -->
+      <div class="timeline-panel" id="tl-recommended">
+        <div class="scroll-x">
+          <div class="gantt" role="img" aria-label="Recommended timeline: 6–8 weeks from 14 December 2026 to 22 February 2027">
+            <div class="g-row g-head">
+              <span class="g-label"></span>
+              <span class="g-track weeks">
+                <span style="left:10%">Dec 21</span>
+                <span style="left:20%">Dec 28</span>
+                <span style="left:30%">Jan 4</span>
+                <span style="left:39%">Jan 11</span>
+                <span style="left:49%">Jan 18</span>
+                <span style="left:59%">Jan 25</span>
+                <span style="left:69%">Feb 1</span>
+                <span style="left:79%">Feb 8</span>
+                <span style="left:89%">Feb 15</span>
+              </span>
+            </div>
+            <div class="g-body">
+              <span class="g-marker break-band" style="left:calc(var(--lab) + (100% - var(--lab)) * 0.127);width:calc((100% - var(--lab)) * 0.169)"><span>Holiday break</span></span>
+              <span class="g-marker start" style="left:var(--lab)"><span>Start 14 Dec</span></span>
+              <div class="g-row">
+                <span class="g-label">01 · Audit, positioning &amp; narrative</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:0%;width:42%"></span>
+                  <span class="bar firm" style="left:0%;width:39%"></span>
+                </span>
+              </div>
+              <div class="g-row">
+                <span class="g-label">02 · Brand overhaul</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:36%;width:46%"></span>
+                  <span class="bar firm" style="left:39%;width:40%"></span>
+                </span>
+              </div>
+              <div class="g-row">
+                <span class="g-label">03 · Investor story</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:46%;width:46%"></span>
+                  <span class="bar firm" style="left:49%;width:40%"></span>
+                </span>
+              </div>
+              <div class="g-row">
+                <span class="g-label">04 · Launch kit</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:66%;width:34%"></span>
+                  <span class="bar firm" style="left:69%;width:30%"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-notes">
+          <div><h3>Week of 14 Dec</h3><p>Kickoff, audit and competitive scan begin. Stream 01 fully underway before the break.</p></div>
+          <div><h3>Dec 23 – Jan 4</h3><p>Holiday break. Async review of audit findings; no meetings required.</p></div>
+          <div><h3>Week of 5 Jan</h3><p>Positioning locked, brand overhaul opens. Identity built on Stream 01 output.</p></div>
+          <div><h3>February 2027</h3><p>Investor story and launch kit ready. Investor materials timed for the Feb fundraise.</p></div>
+        </div>
+      </div>
+
+      <!-- Design Partner: 12 work weeks, Dec 14 → Mar 22 (97 calendar days) -->
+      <div class="timeline-panel" id="tl-partner" hidden>
+        <div class="scroll-x">
+          <div class="gantt" role="img" aria-label="Design Partner timeline: 10–12 weeks from 14 December 2026 to 22 March 2027">
+            <div class="g-row g-head">
+              <span class="g-label"></span>
+              <span class="g-track weeks">
+                <span style="left:14%">Dec 28</span>
+                <span style="left:29%">Jan 11</span>
+                <span style="left:43%">Jan 25</span>
+                <span style="left:58%">Feb 8</span>
+                <span style="left:72%">Feb 22</span>
+                <span style="left:87%">Mar 8</span>
+              </span>
+            </div>
+            <div class="g-body">
+              <span class="g-marker break-band" style="left:calc(var(--lab) + (100% - var(--lab)) * 0.093);width:calc((100% - var(--lab)) * 0.124)"><span>Holiday break</span></span>
+              <span class="g-marker start" style="left:var(--lab)"><span>Start 14 Dec</span></span>
+              <div class="g-row">
+                <span class="g-label">01 · Asia market research</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:0%;width:47%"></span>
+                  <span class="bar firm" style="left:0%;width:43%"></span>
+                </span>
+              </div>
+              <div class="g-row">
+                <span class="g-label">02 · Strategic brand overhaul</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:40%;width:50%"></span>
+                  <span class="bar firm" style="left:43%;width:44%"></span>
+                </span>
+              </div>
+              <div class="g-row">
+                <span class="g-label">03 · Product design</span>
+                <span class="g-track">
+                  <span class="bar soft" style="left:40%;width:60%"></span>
+                  <span class="bar firm" style="left:43%;width:57%"></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-notes">
+          <div><h3>Week of 14 Dec</h3><p>Kickoff, first round of Asia market research begins.</p></div>
+          <div><h3>Dec 23 – Jan 4</h3><p>Holiday break. Research synthesis continues async.</p></div>
+          <div><h3>Week of 5 Jan</h3><p>Second research round. Brand strategy and overhaul begin in parallel.</p></div>
+          <div><h3>March 2027</h3><p>Brand, product design and launch kit complete. Build support in the final two weeks.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- Compensation -->
   <section id="compensation">
     <div class="wrap split">
@@ -689,17 +895,17 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   <div class="wrap">
     <div class="pb-row">
       <div class="pb-pkgs" role="group" aria-label="Select a package">
-        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-core" data-price="€33,000–38,000" data-desc="Core: identity evolution with quick wins that get you safely to your Series A.">
+        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-core" data-price="€33k–38k" data-desc="Core: identity evolution with quick wins that get you safely to your Series A.">
           <span class="p-name">Core</span>
-          <span class="p-price">€33,000–38,000</span>
+          <span class="p-price">€33k–38k</span>
         </button>
-        <button class="pkg" role="switch" aria-checked="true" data-panel="panel-recommended" data-price="€46,000–52,000" data-desc="Recommended: brand overhaul built on in-depth strategy and narrative — what HelloTrade needs to compete, whatever the timing.">
+        <button class="pkg" role="switch" aria-checked="true" data-panel="panel-recommended" data-price="€46k–52k" data-desc="Recommended: brand overhaul built on in-depth strategy and narrative — what HelloTrade needs to compete, whatever the timing.">
           <span class="p-name">Recommended</span>
-          <span class="p-price">€46,000–52,000</span>
+          <span class="p-price">€46k–52k</span>
         </button>
-        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-partner" data-price="€89,000–98,000" data-desc="Design Partner: research-led brand and product, built alongside your engineers.">
+        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-partner" data-price="€89k–98k" data-desc="Design Partner: research-led brand and product, built alongside your engineers.">
           <span class="p-name">Design Partner</span>
-          <span class="p-price">€89,000–98,000</span>
+          <span class="p-price">€89k–98k</span>
         </button>
       </div>
       <div class="pb-est">
@@ -738,11 +944,14 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   var approachLinks = Array.from(document.querySelectorAll('.approach-pkg-link[data-panel]'));
   var scopeSection = document.getElementById('scope');
 
+  var tlPanels = Array.from(document.querySelectorAll('.timeline-panel'));
   var pbPrice = document.getElementById('pb-price');
   var pbDesc = document.getElementById('pb-desc');
 
   function setPackage(panelId) {
     panels.forEach(function (p) { p.hidden = p.id !== panelId; });
+    var tlId = panelId.replace('panel-', 'tl-');
+    tlPanels.forEach(function (p) { p.hidden = p.id !== tlId; });
     pkgBtns.forEach(function (b) {
       var active = b.dataset.panel === panelId;
       b.setAttribute('aria-checked', active ? 'true' : 'false');
