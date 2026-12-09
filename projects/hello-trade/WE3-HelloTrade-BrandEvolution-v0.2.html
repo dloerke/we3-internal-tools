@@ -31,7 +31,7 @@
   --accent-soft: var(--blue-100); --accent-soft-2: var(--blue-200); --accent-line: var(--blue-300);
   --bar-soft: var(--blue-300); --on-accent: var(--paper); --header-bg: rgba(251,251,251,.86);
   --font: "Ease SemiRounded",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --wrap: 1160px; --pad: clamp(20px,4.5vw,56px); --bar-h: 96px;
+  --wrap: 1160px; --pad: clamp(20px,4.5vw,56px); --bar-h: 110px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -169,17 +169,26 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
 .foot { padding:40px 0 56px; border-top:1px solid var(--line); color:var(--text-3); font-size:14px; }
 .foot .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
 
+/* Hero package list */
+.pkg-intro-list { margin:20px 0 0; padding-left:1.1em; font-size:clamp(1.05rem,1.6vw,1.22rem); line-height:1.5; max-width:34em; }
+.pkg-intro-list li { margin-bottom:8px; }
+
 /* Sticky package bar */
 .pricebar { position:fixed; left:0; right:0; bottom:0; z-index:25; background:var(--header-bg); -webkit-backdrop-filter:saturate(1.4) blur(16px); backdrop-filter:saturate(1.4) blur(16px); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom,0px); }
-.pb-row { display:flex; align-items:center; gap:12px; padding:12px 0 14px; }
+.pb-row { display:flex; align-items:center; gap:12px 28px; padding-top:12px; }
 .pb-pkgs { display:flex; gap:6px; overflow-x:auto; flex:1; min-width:0; scrollbar-width:none; padding:2px; }
 .pb-pkgs::-webkit-scrollbar { display:none; }
-.pkg { appearance:none; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; border:0; border-radius:0; padding:9px 16px 10px; background:transparent; color:var(--text); box-shadow:inset 0 0 0 1px var(--line); display:flex; flex-direction:column; gap:2px; transition:background-color .15s ease,box-shadow .15s ease; }
+.pkg { appearance:none; font:inherit; cursor:pointer; text-align:left; white-space:nowrap; border:0; border-radius:0; padding:8px 14px 9px; background:transparent; color:var(--text); box-shadow:inset 0 0 0 1px var(--line); display:flex; flex-direction:column; gap:1px; transition:background-color .15s ease,box-shadow .15s ease; }
 .pkg:hover { box-shadow:inset 0 0 0 1px var(--accent-line); }
 .pkg[aria-checked="true"] { background:var(--accent); color:var(--on-accent); box-shadow:none; }
-.pkg[aria-checked="true"] .p-sub { color:var(--on-accent); opacity:.8; }
-.pkg .p-name { font-size:15px; line-height:1.2; font-weight:600; }
-.pkg .p-sub { font-size:12px; color:var(--text-3); }
+.pkg[aria-checked="true"] .p-price { color:var(--on-accent); opacity:.85; }
+.pkg .p-name { font-size:15px; line-height:1.2; }
+.pkg .p-price { font-size:13px; color:var(--text-3); }
+.pb-est { text-align:right; flex:none; }
+.pb-est .e-label { font-size:13px; color:var(--text-3); display:block; }
+.pb-est .e-price { font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.05; letter-spacing:-0.02em; color:var(--text); }
+.pb-note { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:4px 32px; font-size:13px; color:var(--text-3); padding-top:8px; padding-bottom:12px; }
+.pb-note .pb-disc { grid-column:2; text-align:right; white-space:nowrap; }
 
 /* Responsive */
 @media (max-width:980px) {
@@ -239,31 +248,12 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
     <p class="for">A brand evolution proposal from WE3 for HelloTrade · December 2026</p>
     <h1>How we'd evolve the HelloTrade brand</h1>
     <p class="lede">HelloTrade has moved from an early thesis to a live product faster than its brand could keep up. The identity was made for a mainstream retail audience. Your users turned out to be sophisticated Web3 and Web2.5 traders, starting in Asia, with TradFi retail as the next wave. So the brand reads friendlier, cheaper and more "Web3" than the product behind it.</p>
-    <p class="lede">We propose three ways forward, depending on how far and how fast you want to go.</p>
-    <div class="pkg-cards">
-      <div class="pkg-card">
-        <span class="c-num">Package I</span>
-        <span class="c-name">Core</span>
-        <span class="c-dur">2 Designers · 6 Weeks</span>
-        <p class="c-desc">An identity evolution with quick wins that get you safely to your Series A.</p>
-        <button class="approach-pkg-link" data-panel="panel-core">View scope →</button>
-      </div>
-      <div class="pkg-card recommended">
-        <span class="c-rec">Recommended</span>
-        <span class="c-num">Package II</span>
-        <span class="c-name">Recommended</span>
-        <span class="c-dur">Design Team · 8 Weeks</span>
-        <p class="c-desc">A brand overhaul built on in-depth strategy and narrative — what HelloTrade needs to compete, whatever the timing.</p>
-        <button class="approach-pkg-link" data-panel="panel-recommended">View scope →</button>
-      </div>
-      <div class="pkg-card">
-        <span class="c-num">Package III</span>
-        <span class="c-name">Design Partner</span>
-        <span class="c-dur">Visiting Design Team · 10–12 Weeks</span>
-        <p class="c-desc">The patient, Apple-style approach. Design research with traders across Asia, then a brand and product built on what we learn, together with your engineers.</p>
-        <button class="approach-pkg-link" data-panel="panel-partner">View scope →</button>
-      </div>
-    </div>
+    <p class="lede">We propose three ways forward, depending on how far and how fast you want to go:</p>
+    <ul class="pkg-intro-list">
+      <li><strong>Core:</strong> an identity evolution with quick wins that get you safely to your Series A.</li>
+      <li><strong>Recommended:</strong> a brand overhaul built on in-depth strategy and narrative, which is what HelloTrade needs to compete, whatever the timing.</li>
+      <li><strong>Design Partner:</strong> the patient, Apple-style approach. Design research with traders across Asia, then a brand and product built on what we learn, together with your engineers.</li>
+    </ul>
   </div>
 
   <!-- WE3 -->
@@ -687,19 +677,27 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   <div class="wrap">
     <div class="pb-row">
       <div class="pb-pkgs" role="group" aria-label="Select a package">
-        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-core">
-          <span class="p-name">Core · Package I</span>
-          <span class="p-sub">6 weeks · Identity evolution</span>
+        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-core" data-price="… €" data-desc="Core: identity evolution with quick wins that get you safely to your Series A.">
+          <span class="p-name">Core</span>
+          <span class="p-price">… €</span>
         </button>
-        <button class="pkg" role="switch" aria-checked="true" data-panel="panel-recommended">
-          <span class="p-name">Recommended · Package II</span>
-          <span class="p-sub">8 weeks · Brand overhaul</span>
+        <button class="pkg" role="switch" aria-checked="true" data-panel="panel-recommended" data-price="… €" data-desc="Recommended: brand overhaul built on in-depth strategy and narrative — what HelloTrade needs to compete, whatever the timing.">
+          <span class="p-name">Recommended</span>
+          <span class="p-price">… €</span>
         </button>
-        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-partner">
-          <span class="p-name">Design Partner · Package III</span>
-          <span class="p-sub">10–12 weeks · Research-led</span>
+        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-partner" data-price="… €" data-desc="Design Partner: research-led brand and product, built alongside your engineers.">
+          <span class="p-name">Design Partner</span>
+          <span class="p-price">… €</span>
         </button>
       </div>
+      <div class="pb-est">
+        <span class="e-label">Ballpark Estimation:</span>
+        <span class="e-price" id="pb-price">… €</span>
+      </div>
+    </div>
+    <div class="pb-note">
+      <span id="pb-desc">Recommended: brand overhaul built on in-depth strategy and narrative — what HelloTrade needs to compete, whatever the timing.</span>
+      <span class="pb-disc">Final calculation after we align on initial project scope.</span>
     </div>
   </div>
 </div>
@@ -728,10 +726,18 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   var approachLinks = Array.from(document.querySelectorAll('.approach-pkg-link[data-panel]'));
   var scopeSection = document.getElementById('scope');
 
+  var pbPrice = document.getElementById('pb-price');
+  var pbDesc = document.getElementById('pb-desc');
+
   function setPackage(panelId) {
     panels.forEach(function (p) { p.hidden = p.id !== panelId; });
     pkgBtns.forEach(function (b) {
-      b.setAttribute('aria-checked', b.dataset.panel === panelId ? 'true' : 'false');
+      var active = b.dataset.panel === panelId;
+      b.setAttribute('aria-checked', active ? 'true' : 'false');
+      if (active) {
+        if (pbPrice) pbPrice.textContent = b.dataset.price || '… €';
+        if (pbDesc) pbDesc.textContent = b.dataset.desc || '';
+      }
     });
   }
 
