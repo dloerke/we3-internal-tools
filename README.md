@@ -27,17 +27,23 @@ Everything needed to build a client proposal lives in `core/`.
 |---|---|
 | `brief-schema.json` | Classifies client inbound → extracts fields → runs qualification check → drafts Telegram brief, proposal config, and missing-fields email |
 | `catalogue.json` | Service module library — roles, effort levels, and cost ranges. Proposals are generated from this, not hand-edited |
-| `we3-style-guide.md` | Complete HTML/CSS reference for proposal one-pagers. Extracted from the PancakeSwap proposal file. Use this when building any new proposal site |
+| `we3-style-guide.md` | Design token and component reference extracted from the original PancakeSwap proposal |
+| `proposal-guide.md` | **Full build guide for proposal one-pagers.** Components, tokens, Gantt maths, JS patterns, mobile behaviour, and a new-proposal checklist |
 
 ### Building a proposal
 
+**Step 1 — copy the template**
+
 ```
-brief-schema  →  what modules and levels are needed
-catalogue     →  roles, days, and cost per module
-style-guide   →  how to render it as a one-pager HTML
+cp projects/hello-trade/WE3-HelloTrade-BrandEvolution-v0.2.html \
+   projects/<client>/WE3-<Client>-<Topic>-v0.1.html
 ```
 
-The PancakeSwap proposal (`projects/pancakeswap/WE3-PancakeSwap-AppProposal.html`) is the reference implementation. For new proposals: copy the HTML structure, swap the client logo SVG in the header, and populate scope and timeline from the brief + catalogue output.
+**Step 2 — follow the guide**
+
+`core/proposal-guide.md` covers every component, the full CSS token set, how to calculate Gantt bar positions, the equity-visibility pattern, responsive behaviour, and a checklist of every string to swap for a new client.
+
+The HelloTrade v0.2 file is the canonical reference implementation — multi-package tabs, Gantt timeline that switches with the tabs, sticky pricebar with live price and description, dark mode, mobile-responsive.
 
 ---
 
