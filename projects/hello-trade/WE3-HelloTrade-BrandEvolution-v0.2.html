@@ -440,7 +440,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
       <!-- Package II: Recommended -->
       <div class="pkg-panel" id="panel-recommended">
         <div class="scope-header">
-          <div class="pkg-badge">Package II · Recommended ∙ Cash+Equity</div>
+          <div class="pkg-badge">Package II · Recommended ∙ Cash Only</div>
           <h2>Brand overhaul</h2>
           <p class="pkg-meta">Design Team · 6–8 Weeks · Parallel streams</p>
         </div>
@@ -751,7 +751,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
         if (pbDesc) pbDesc.textContent = b.dataset.desc || '';
       }
     });
-    document.body.classList.toggle('no-equity', panelId === 'panel-core');
+    document.body.classList.toggle('no-equity', panelId === 'panel-core' || panelId === 'panel-recommended');
   }
 
   pkgBtns.forEach(function (btn) {
