@@ -200,7 +200,6 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   .comp-grid { grid-template-columns:1fr; }
 }
 @media (max-width:760px) {
-  :root { --bar-h: 160px; }
   body { font-size:16px; }
   .split { grid-template-columns:1fr; }
   .split > .side h2 { position:static; }
@@ -215,9 +214,8 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   .ht-mark span { font-size:16px; }
   /* Pricebar: price above tabs, note stacks */
   .pb-row { flex-wrap:wrap; gap:6px; }
-  .pb-est { order:-1; flex-basis:100%; text-align:left; display:flex; align-items:baseline; gap:8px; }
-  .pb-est .e-label { display:inline; }
-  .pb-pkgs { order:0; flex-basis:100%; }
+  .pb-pkgs { order:2; flex-basis:100%; }
+  .pb-est { order:1; text-align:left; display:flex; align-items:baseline; gap:10px; }
   .pb-note { grid-template-columns:1fr; padding-bottom:16px; }
   .pb-note .pb-disc { grid-column:1; text-align:left; white-space:normal; }
   /* CTAs */
@@ -769,6 +767,12 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
 
   // Default: Recommended active
   setPackage('panel-recommended');
+
+  // Keep --bar-h in sync with actual pricebar height
+  var bar = document.getElementById('pricebar');
+  function sizeBar() { root.style.setProperty('--bar-h', bar.offsetHeight + 'px'); }
+  if (window.ResizeObserver) { new ResizeObserver(sizeBar).observe(bar); }
+  sizeBar();
 }());
 </script>
 </body>
