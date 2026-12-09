@@ -200,16 +200,28 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   .comp-grid { grid-template-columns:1fr; }
 }
 @media (max-width:760px) {
+  :root { --bar-h: 160px; }
   body { font-size:16px; }
   .split { grid-template-columns:1fr; }
   .split > .side h2 { position:static; }
   .fit article { grid-template-columns:1fr; }
   .step { grid-template-columns:2.4rem minmax(0,1fr); }
   .body ul.cols { columns:1; }
+  /* Header */
   .lockup { gap:10px; }
+  .lockup .x { font-size:14px; }
   .we3-mark { height:16px; }
-  .pb-row { flex-wrap:wrap; }
-  .pb-pkgs { flex-basis:100%; }
+  .ht-icon { height:16px; }
+  .ht-mark span { font-size:16px; }
+  /* Pricebar: price above tabs, note stacks */
+  .pb-row { flex-wrap:wrap; gap:6px; }
+  .pb-est { order:-1; flex-basis:100%; text-align:left; display:flex; align-items:baseline; gap:8px; }
+  .pb-est .e-label { display:inline; }
+  .pb-pkgs { order:0; flex-basis:100%; }
+  .pb-note { grid-template-columns:1fr; padding-bottom:16px; }
+  .pb-note .pb-disc { grid-column:1; text-align:left; white-space:normal; }
+  /* CTAs */
+  .cta { font-size:18px; padding:14px 24px; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; } }
 @media print {
