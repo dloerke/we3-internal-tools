@@ -96,19 +96,20 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
 .body > :last-child { margin-bottom:0; }
 
 /* Fit */
-.fit article { padding:26px 0; border-top:1px solid var(--line); }
+.fit article { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); column-gap:40px; padding:26px 0; border-top:1px solid var(--line); align-items:start; }
 .fit article:first-child { border-top:0; padding-top:4px; }
-.fit h3 { font-size:1.35rem; letter-spacing:-0.015em; line-height:1.25; margin-bottom:10px; }
-.fit p { max-width:38em; margin:0 0 .6em; }
+.fit article.fit-intro { display:block; }
+.fit h3 { font-size:1.35rem; letter-spacing:-0.015em; line-height:1.3; margin:0; color:var(--text); }
+.fit p { margin:0 0 .6em; }
 .fit p:last-child { margin-bottom:0; }
 .fit .fit-lead { font-size:clamp(1.3rem,2.2vw,1.65rem); line-height:1.3; letter-spacing:-0.015em; color:var(--text); margin-bottom:16px; }
-.fit ul { padding-left:1.1em; margin:8px 0 0; max-width:38em; }
+.fit ul { padding-left:1.1em; margin:8px 0 0; }
 .fit li { margin-bottom:6px; }
 
 /* Approach list */
 .approach-list { list-style:none; padding:0; margin:14px 0 0; counter-reset:app; }
-.approach-list li { counter-increment:app; display:grid; grid-template-columns:1.8rem 1fr; gap:6px; margin-bottom:10px; }
-.approach-list li::before { content:counter(app); color:var(--accent-text); font-variant-numeric:tabular-nums; padding-top:1px; }
+.approach-list li { counter-increment:app; display:flex; gap:0.8rem; margin-bottom:14px; }
+.approach-list li::before { content:counter(app); color:var(--accent-text); flex:none; min-width:1.4rem; padding-top:1px; }
 
 /* Core steps */
 .steps { list-style:none; margin:40px 0 0; padding:0; }
@@ -204,6 +205,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   .shots { display:none; }
   .facts { grid-template-columns:1fr; }
   .facts div { padding:14px 0; border-bottom:1px solid var(--line); }
+  .fit article { grid-template-columns:1fr; }
   .step,.option { grid-template-columns:2.4rem minmax(0,1fr); }
   .body ul.cols { columns:1; }
   .lockup { gap:10px; }
@@ -272,26 +274,34 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
         </article>
         <article>
           <h3>We know your power users.</h3>
-          <p>We've designed for <span class="ref" data-ref="hyperliquid" tabindex="0">Hyperliquid</span> and <span class="ref" data-ref="legend" tabindex="0">Legend.trade</span> — products judged by traders on execution, liquidity and trust. We've also worked with <span class="ref" data-ref="ef" tabindex="0">the Ethereum Foundation</span>, Espresso Systems and Avara, so credible-in-a-sea-of-degen is familiar territory. <strong>We won't need onboarding.</strong></p>
+          <div class="a-body">
+            <p>We've designed for <span class="ref">Hyperliquid</span> and <span class="ref">Legend.trade</span> — products judged by traders on execution, liquidity and trust. We've also worked with <span class="ref">the Ethereum Foundation</span>, Espresso Systems and Avara, so credible-in-a-sea-of-degen is familiar territory. <strong>We won't need onboarding.</strong></p>
+          </div>
         </article>
         <article>
           <h3>Strategy and production in one team.</h3>
-          <p>The people who write your narrative also design the system and animate it, so the brand doesn't drift between hands. That's the problem you've had since the first identity — a studio produced assets without owning the strategy. <strong>We own both.</strong></p>
+          <div class="a-body">
+            <p>The people who write your narrative also design the system and animate it, so the brand doesn't drift between hands. That's the problem you've had since the first identity — a studio produced assets without owning the strategy. <strong>We own both.</strong></p>
+          </div>
         </article>
         <article>
           <h3>Our diagnosis.</h3>
-          <p>Your brand makes a good first impression, but it doesn't yet say what makes HelloTrade different — so it's forgettable. The brief, in your own words: <strong>credible in a sea of degen, premium for everyone, cutting-edge.</strong> Today the brand is inconsistent across touchpoints, leans on orange and photography, and isn't distinctive enough.</p>
-          <p>The readout at the end of Phase 01 will tell us whether you need a deeper rebuild. We've sketched what that would look like in the Future Scope section below.</p>
+          <div class="a-body">
+            <p>Your brand makes a good first impression, but it doesn't yet say what makes HelloTrade different — so it's forgettable. The brief, in your own words: <strong>credible in a sea of degen, premium for everyone, cutting-edge.</strong> Today the brand is inconsistent across touchpoints, leans on orange and photography, and isn't distinctive enough.</p>
+            <p>The readout at the end of Phase 01 will tell us whether you need a deeper rebuild. We've sketched what that would look like in the Future Scope section below.</p>
+          </div>
         </article>
         <article>
           <h3>Our approach.</h3>
-          <p>We'll work in four moves:</p>
-          <ol class="approach-list">
-            <li><strong>Decide before we design.</strong> The audit tells us whether to evolve or overhaul, starting with the logo, so we don't polish assets on the wrong foundation.</li>
-            <li><strong>One narrative, four audiences.</strong> Messaging that works for a Web3 power trader and for someone coming from Robinhood or Revolut.</li>
-            <li><strong>A system, not a set of assets.</strong> Graphics, textures, motion and templates your team and your product designer can use without us.</li>
-            <li><strong>Built global, Asia first.</strong> Clean typography, cool Western aesthetic, legible across scripts.</li>
-          </ol>
+          <div class="a-body">
+            <p>We'll work in four moves:</p>
+            <ol class="approach-list">
+              <li><strong>Decide before we design.</strong> The audit tells us whether to evolve or overhaul, starting with the logo, so we don't polish assets on the wrong foundation.</li>
+              <li><strong>One narrative, four audiences.</strong> Messaging that works for a Web3 power trader and for someone coming from Robinhood or Revolut.</li>
+              <li><strong>A system, not a set of assets.</strong> Graphics, textures, motion and templates your team and your product designer can use without us.</li>
+              <li><strong>Built global, Asia first.</strong> Clean typography, cool Western aesthetic, legible across scripts.</li>
+            </ol>
+          </div>
         </article>
       </div>
     </div>
