@@ -1,5 +1,7 @@
-# WE3 Proposal Style Guide
-Extracted from `projects/pancakeswap/WE3-PancakeSwap-AppProposal.html` — the living design system for WE3 client proposals. Use this file when building a new proposal HTML from scratch. All tokens, patterns, and component shapes are listed here; never guess or invent values.
+# WE3 Style Guide
+Covers two artifact types: **client proposals** (self-contained HTML documents) and **we3.co subpages** (editorial/service pages served under the we3.co domain via a custom Framer component). All tokens, patterns, and component shapes are listed here — pull only what each artifact needs.
+
+> **Framer note:** Subpages require a custom Framer component export to be served under a we3.co subpath. This is a manual deployment step — standard HTML cannot be routed to `/slug` without the component bridge.
 
 ---
 
@@ -48,9 +50,12 @@ Headings use weight 400 (not bold). Bold only via `<strong>`.
 | Element | Size | Line-height | Tracking | Notes |
 |---|---|---|---|---|
 | `body` | 17px | 1.58 | — | 16px below 760px |
-| `h1` (hero) | `clamp(2.5rem, 6.6vw, 5.4rem)` | 1.02 | -0.035em | max-width: 17ch |
+| `h1` (proposal hero) | `clamp(2.5rem, 6.6vw, 5.4rem)` | 1.02 | -0.035em | max-width: 17ch |
+| `h1` (subpage article) | `clamp(2rem, 5vw, 4rem)` | 1.08 | -0.03em | max-width: 20ch |
 | `h2` | `clamp(1.9rem, 3.8vw, 3rem)` | 1.05 | -0.025em | sticky in sidebar |
+| `h2` (article body) | `clamp(1.4rem, 2.5vw, 2rem)` | 1.1 | -0.02em | in-flow article heading |
 | `h3` | 1.35rem | 1.25 | -0.015em | option/step titles |
+| `h3` (article body) | 1.2rem | 1.2 | -0.015em | — |
 | `.fit-lead` | `clamp(1.3rem, 2.2vw, 1.65rem)` | 1.3 | -0.015em | hero paragraph |
 | `.intro` | 1.08rem | — | — | section intro paragraph |
 | `.sum` | 1.05rem | — | — | step/option summary |
@@ -58,10 +63,13 @@ Headings use weight 400 (not bold). Bold only via `<strong>`.
 | `.num` / `.letter` | 1.7rem | 1.1 | -0.03em / -0.02em | accent color |
 | `.lede` | `clamp(1.05rem, 1.6vw, 1.22rem)` | 1.5 | — | hero description |
 | `.for` | 16px | — | — | meta/label above h1 |
+| `.article-meta` | 14px | — | — | date · read time |
 | `.facts dt` | 14px | — | — | label |
 | `.facts dd` | `clamp(1.1rem, 1.8vw, 1.4rem)` | — | -0.01em | value |
 | `table.people` | 16px | — | — | — |
 | `.callout .c-label` | 13px | — | — | weight 600, accent color |
+| `.section-label` | 12px | — | 0.08em | uppercase, weight 600 |
+| `.tag` / `.fix-tag` | 12px | — | — | weight 600 |
 | `.legend` | 14px | — | — | timeline legend |
 | `.gantt` | 14px | — | — | gantt chart |
 | `.ends` | 12.5px | — | — | scale end labels |
@@ -99,6 +107,8 @@ Headings use weight 400 (not bold). Bold only via `<strong>`.
 --blue-100:  #EFF4FF   /* soft accent (lightest) */
 ```
 
+**Blue usage rule:** `#2C6AFC` is a functional interactive signal — button hover states, active/selected states, callout borders, inline accent text, gantt bars. It is not the site's brand identity color. Do not use it as a hero color, background wash, or decorative element.
+
 ### Semantic aliases (light mode)
 ```css
 --bg:          var(--paper)
@@ -120,21 +130,24 @@ Headings use weight 400 (not bold). Bold only via `<strong>`.
 ```
 
 ### Dark mode overrides
-Applied by `@media (prefers-color-scheme: dark)` when `[data-theme="light"]` is not set, OR by `[data-theme="dark"]` on `:root`.
+Only applied when user explicitly toggles (see § Theme toggle below). Never auto-triggered by OS preference alone — lead with light.
 ```css
---bg:          var(--ink)
---text:        #FFFFFF
---text-2:      var(--mist)
---text-3:      var(--grey)
---faint:       var(--graphite)
---line:        var(--graphite)
---surface:     rgba(63, 63, 63, .45)
---accent-text: var(--blue-400)
---accent-soft: rgba(44, 106, 252, .14)
---accent-soft-2:rgba(84, 134, 250, .26)
---accent-line: rgba(135, 169, 247, .5)
---bar-soft:    rgba(84, 134, 250, .38)
---header-bg:   rgba(20, 20, 20, .86)
+:root[data-theme="dark"] {
+  --bg:          var(--ink);
+  --text:        #FFFFFF;
+  --text-2:      var(--mist);
+  --text-3:      var(--grey);
+  --faint:       var(--graphite);
+  --line:        var(--graphite);
+  --surface:     rgba(63, 63, 63, .45);
+  --accent-text: var(--blue-400);
+  --accent-soft: rgba(44, 106, 252, .14);
+  --accent-soft-2:rgba(84, 134, 250, .26);
+  --accent-line: rgba(135, 169, 247, .5);
+  --bar-soft:    rgba(84, 134, 250, .38);
+  --header-bg:   rgba(20, 20, 20, .86);
+  color-scheme:  dark;
+}
 ```
 Toggle via `document.documentElement.setAttribute("data-theme", "dark"|"light")`.
 
@@ -144,30 +157,35 @@ Toggle via `document.documentElement.setAttribute("data-theme", "dark"|"light")`
 
 ### Core variables
 ```css
---wrap: 1160px       /* max page width */
---pad:  clamp(20px, 4.5vw, 56px)   /* horizontal gutter */
---bar-h: 120px       /* sticky price bar height; used as bottom padding */
+--wrap:  1160px                      /* max page width — proposals */
+--wrap-article: 720px                /* max reading width — subpages */
+--pad:   clamp(20px, 4.5vw, 56px)   /* horizontal gutter */
+--bar-h: 120px                       /* sticky price bar height; bottom padding for proposals */
 ```
 
 ### Wrapper
 ```css
-.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.wrap         { max-width: var(--wrap);         margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.wrap-article { max-width: var(--wrap-article); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
 ```
-Use `.wrap` on every section's inner container.
+Proposals use `.wrap` (1160px). Subpages use `.wrap-article` (720px) for all body content.
 
 ### Section rhythm
 ```css
+/* Proposal */
 section { padding: clamp(56px, 9vw, 112px) 0; border-top: 1px solid var(--line); }
-```
-All major sections use the same vertical padding formula. Each section gets a top divider line.
 
-### Two-column split layout
+/* Subpage — more air */
+.article-section { padding: clamp(48px, 8vw, 96px) 0; }
+```
+
+### Two-column split layout (proposals only)
 ```css
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 72px); }
-.split > .side h2 { position: sticky; top: 104px; }     /* sidebar h2 sticks */
-.fit-side .stick { position: sticky; top: 104px; }       /* sticky content block variant */
+.split > .side h2 { position: sticky; top: 104px; }
+.fit-side .stick { position: sticky; top: 104px; }
 ```
-The 4:8 column ratio (1/3 — 2/3 approximately) is the standard split layout. Used in every main section.
+The 4:8 column ratio (~1/3 — 2/3) is the standard split. Used in every main proposal section.
 
 ---
 
@@ -183,17 +201,23 @@ The 4:8 column ratio (1/3 — 2/3 approximately) is the standard split layout. U
 ```
 Plus the `@font-face` for WE3 Ease and all CSS in a `<style>` block.
 
-### Body padding
+### Default HTML element (lead with light)
+```html
+<html lang="en" data-theme="light">
+```
+Always set `data-theme="light"` on the `<html>` element. This ensures light mode renders first regardless of OS preference. The toggle JS switches between `"light"` and `"dark"`.
+
+### Body padding (proposals only)
 ```css
 body { padding-bottom: var(--bar-h); }
 ```
-Always set — the sticky price bar overlaps bottom content otherwise.
+Always set on proposals — the sticky price bar overlaps bottom content otherwise. Omit on subpages.
 
 ### HTML scroll behavior
 ```css
 html {
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 84px);
-  scroll-padding-bottom: var(--bar-h);
+  scroll-padding-bottom: var(--bar-h);  /* proposals only */
 }
 ```
 
@@ -221,17 +245,28 @@ Add `scrolled` class via JS on scroll. The `×` separator uses `.lockup .x { col
 WE3 mark: `height: 20px`. Client mark: `height: 22px` (adjust per client logo). Both use `color: var(--text)` — inline SVG with `fill="currentColor"`.
 
 ### Theme toggle
+Keep the toggle in all artifacts. Default HTML state is `data-theme="light"` (see § 4). The toggle switches between light and dark; it does not auto-follow OS preference.
+
 ```css
 .theme-switch { appearance: none; border: 0; background: transparent; padding: 4px; cursor: pointer; border-radius: 999px; }
 .theme-switch .track { width: 44px; height: 26px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .theme-switch .knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); box-shadow: 0 1px 2px rgba(20,20,20,.2); transition: transform .25s cubic-bezier(.3,.7,.2,1); }
-/* Active (dark mode) state: */
+/* Active (dark) state: */
 .theme-switch[aria-checked="true"] .track { background: var(--accent); box-shadow: none; }
 .theme-switch[aria-checked="true"] .knob { transform: translateX(18px); background: var(--ink); color: var(--paper); }
 ```
 Toggle sun/moon icons using `.sun` / `.moon` with `display: none` alternation based on `aria-checked`.
 
-### Hero
+```js
+// Lead with light — toggle only, no OS preference
+themeSwitch.addEventListener("click", () => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+  themeSwitch.setAttribute("aria-checked", String(!isDark));
+});
+```
+
+### Hero (proposals)
 ```css
 .hero { padding-top: clamp(56px, 11vw, 136px); padding-bottom: clamp(48px, 8vw, 96px); }
 .hero .for { color: var(--text-3); font-size: 16px; margin-bottom: 28px; }
@@ -284,7 +319,7 @@ table.people { border-collapse: collapse; width: 100%; font-size: 16px; }
 .people th, .people td { text-align: left; vertical-align: top; padding: 10px 0; border-top: 1px solid var(--line); }
 .people tr:first-child th, .people tr:first-child td { border-top: 0; padding-top: 2px; }
 .people th { font-weight: 400; color: var(--text); width: 34%; padding-right: 20px; }
-.people th span { display: block; color: var(--text-3); font-size: 14px; }  /* sub-label below name */
+.people th span { display: block; color: var(--text-3); font-size: 14px; }
 ```
 No outer border. Dividers only between rows.
 
@@ -300,7 +335,7 @@ Interactive 5-level scope controls. Each option is a grid with letter, descripti
   border-top: 1px solid var(--line);
 }
 .option .letter { font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--accent-text); }
-.option[data-level="0"] .letter { color: var(--text-3); }  /* deselected state */
+.option[data-level="0"] .letter { color: var(--text-3); }
 .option .o-ctl { padding-left: clamp(8px, 2vw, 24px); }
 ```
 
@@ -320,7 +355,7 @@ Interactive 5-level scope controls. Each option is a grid with letter, descripti
 .seg:hover { background: var(--accent-soft-2); }
 .seg.fill { background: var(--accent); color: var(--on-accent); }
 .seg.fill:hover { background: var(--accent-hover); }
-/* Recommendation dot (small dot below recommended level) */
+/* Recommendation dot */
 .scale .rec::after {
   content: "";
   position: absolute; left: 50%; bottom: -9px;
@@ -391,19 +426,16 @@ Used on inline text that triggers a sidebar image. `.on` = active state.
 .bar { position: absolute; top: 9px; height: 14px; transition: background-color .2s ease, opacity .2s ease, left .3s ease, width .3s ease; }
 .bar.soft { background: var(--bar-soft); border-radius: 7px; }
 .bar.firm { background: var(--accent); border-radius: 5px; }
-/* Deselected row */
 .g-row[data-status="out"] .bar.firm { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .g-row[data-status="out"] .bar.soft { opacity: 0; }
 .g-row[data-status="out"] .g-label { opacity: .4; }
-/* Markers (vertical overlays) */
 .g-marker { position: absolute; top: -4px; bottom: 0; pointer-events: none; }
 .g-marker.bbw { background: var(--accent-soft); border-left: 1px solid var(--accent-line); border-right: 1px solid var(--accent-line); }
 .g-marker.start { width: 0; border-left: 1.5px solid var(--text); }
 .g-marker > span { position: absolute; bottom: -24px; left: 0; white-space: nowrap; font-size: 12.5px; color: var(--accent-text); font-weight: 600; }
 .g-marker.start > span { color: var(--text); bottom: auto; top: -26px; transform: translateX(-50%); background: var(--bg); padding: 0 6px; }
 ```
-
-Grid column `.g-body` background uses a repeating gradient to draw week lines automatically — no SVG needed.
+`.g-body` background uses a repeating gradient to draw week lines automatically — no SVG needed.
 
 #### Timeline notes (2×2 / 1×4 grid below Gantt)
 ```css
@@ -423,14 +455,16 @@ Collapses to 2 columns at ≤980px, 1 column at ≤760px.
 
 ### CTAs (buttons)
 ```css
+/* Primary */
 .cta { display: inline-flex; align-items: center; text-decoration: none; background: var(--accent); color: var(--paper); padding: 14px 22px; border-radius: 999px; font-size: 16px; font-weight: 600; transition: background-color .15s ease; }
 .cta:hover { background: var(--accent-hover); }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Secondary (outlined) */
 .cta.secondary { background: transparent; color: var(--accent-text); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .cta.secondary:hover { background: var(--accent-soft); }
 ```
 
-### Sticky price bar
+### Sticky price bar (proposals only)
 Fixed bar at the bottom of the viewport. Contains package selector chips + running estimate.
 ```css
 .pricebar {
@@ -460,7 +494,7 @@ Fixed bar at the bottom of the viewport. Contains package selector chips + runni
 /* Price estimate */
 .pb-est .e-label { font-size: 13px; color: var(--text-3); display: block; }
 .pb-est .e-price { font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
-/* Note row below bar */
+/* Note row */
 .pb-note { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 32px; font-size: 13px; color: var(--text-3); padding-top: 8px; padding-bottom: 12px; }
 .pb-note .pb-disc { grid-column: 2; text-align: right; white-space: nowrap; }
 .pb-note [data-desc] { color: var(--text-2); }
@@ -476,17 +510,177 @@ Fixed bar at the bottom of the viewport. Contains package selector chips + runni
 
 ---
 
-## 6. Utility Classes
+## 6. Subpage Template (we3.co/slug)
 
+Subpages share the same token system and font but use a narrower single-column layout, more editorial spacing, and a different set of content components. Use `.wrap-article` (720px) throughout instead of `.wrap`.
+
+> **Deployment:** Subpages require a custom Framer component export to serve HTML under a we3.co subpath. Standard standalone HTML files cannot be deployed directly to `/slug` — this is a manual step each time.
+
+### Article header
+```html
+<header class="article-head">
+  <p class="article-meta">
+    <time datetime="2026-12-04">Dec 4, 2026</time> · <span>8 min read</span>
+  </p>
+  <h1>Your article headline here</h1>
+  <p class="article-deck">Optional one-sentence summary below the headline.</p>
+</header>
+```
 ```css
-.wrap     /* max-width container, centered with --pad gutter */
-.split    /* 4:8 two-column grid */
-.vh       /* visually hidden (screen reader only) */
+.article-head { padding: clamp(56px, 11vw, 136px) 0 clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--line); margin-bottom: clamp(40px, 6vw, 72px); }
+.article-meta { font-size: 14px; color: var(--text-3); margin: 0 0 20px; }
+.article-head h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -0.03em; max-width: 20ch; margin-bottom: 16px; }
+.article-deck { font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.5; color: var(--text-2); margin: 0; max-width: 36em; }
+```
+
+### Article body
+```css
+.article-body { max-width: 68ch; }
+.article-body p { margin: 0 0 1.2em; }
+.article-body h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.1; letter-spacing: -0.02em; margin: 2.4em 0 0.6em; }
+.article-body h3 { font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.015em; margin: 1.8em 0 0.4em; }
+.article-body ul, .article-body ol { padding-left: 1.2em; margin: 0 0 1.2em; }
+.article-body li { margin-bottom: 0.4em; }
+```
+
+### Section label
+Small caps label above a section heading, in the format "WE3 · Section Name".
+```html
+<p class="section-label">WE3 · Forward Deployed Design</p>
+```
+```css
+.section-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin: 0 0 14px; }
+```
+
+### Figure
+Numbered figures in the format "Fig. 01 · WE3 · Caption".
+```html
+<figure class="article-fig">
+  <!-- image, diagram, or placeholder -->
+  <figcaption>Fig. 01 · WE3 · Caption text here</figcaption>
+</figure>
+```
+```css
+.article-fig { margin: clamp(32px, 5vw, 56px) 0; }
+.article-fig img, .article-fig video { width: 100%; border-radius: 12px; display: block; }
+.article-fig figcaption { margin-top: 10px; font-size: 13px; color: var(--text-3); }
+```
+
+### Tag pill
+Inline category labels. Use `.tag` for neutral, `.tag.accent` for highlighted.
+```html
+<span class="tag">fix-01</span>
+<span class="tag accent">recommended</span>
+```
+```css
+.tag {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; line-height: 1.6;
+  background: var(--surface); color: var(--text-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  white-space: nowrap;
+}
+.tag.accent { background: var(--accent-soft); color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent-line); }
+```
+
+### Bracket CTA (inline)
+Used for inline calls-to-action in article body, e.g. "[Work with us]".
+```html
+<a href="mailto:gm@we3.co" class="bracket-cta">[Work with us]</a>
+```
+```css
+.bracket-cta { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+.bracket-cta:hover { text-decoration: underline; text-underline-offset: 3px; }
+```
+
+### Comparison table (expires / holds / compounds)
+Used for structured three-column comparisons.
+```html
+<table class="compare">
+  <thead><tr><th>Expires</th><th>Holds</th><th>Compounds</th></tr></thead>
+  <tbody><tr><td>...</td><td>...</td><td>...</td></tr></tbody>
+</table>
+```
+```css
+.compare { border-collapse: collapse; width: 100%; font-size: 15px; margin: 32px 0; }
+.compare th { text-align: left; font-weight: 600; font-size: 13px; color: var(--text-3); padding: 0 16px 10px 0; border-bottom: 1px solid var(--line); }
+.compare td { text-align: left; padding: 10px 16px 10px 0; border-top: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
+.compare tr:first-child td { border-top: 0; }
+```
+
+### Process / fix items (audit & service pages)
+Numbered problem → solution items, as used on `/slop-audit`.
+```html
+<div class="fix">
+  <span class="tag accent">fix-01</span>
+  <h3 class="fix-title">Problem headline</h3>
+  <p class="fix-problem">What was wrong.</p>
+  <p class="fix-solution">What to do instead.</p>
+</div>
+```
+```css
+.fix { padding: 28px 0; border-top: 1px solid var(--line); }
+.fix .tag { margin-bottom: 14px; }
+.fix-title { font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 10px; }
+.fix-problem { color: var(--text-3); margin: 0 0 8px; }
+.fix-solution { color: var(--text); margin: 0; }
+```
+
+### Process timeline (numbered linear steps)
+Used for 5-day or N-step process breakdowns.
+```html
+<ol class="process">
+  <li>
+    <span class="process-num">01</span>
+    <div>
+      <h3>Step title</h3>
+      <p>Description.</p>
+    </div>
+  </li>
+</ol>
+```
+```css
+.process { list-style: none; padding: 0; margin: 40px 0 0; }
+.process li { display: grid; grid-template-columns: 3rem 1fr; gap: 16px; padding: 24px 0; border-top: 1px solid var(--line); align-items: start; }
+.process li:first-child { border-top: 0; padding-top: 0; }
+.process-num { font-size: 1.1rem; letter-spacing: -0.02em; color: var(--accent-text); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.process h3 { font-size: 1.1rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 6px; }
+.process p { font-size: 15px; margin: 0; color: var(--text-2); }
+```
+
+### Subpage footer
+Minimal — just links, no price bar.
+```html
+<footer class="article-foot">
+  <div class="wrap-article">
+    <span>WE3</span>
+    <a href="mailto:gm@we3.co">gm@we3.co</a>
+    <a href="https://x.com/we3co" target="_blank" rel="noopener">X.com</a>
+  </div>
+</footer>
+```
+```css
+.article-foot { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 14px; }
+.article-foot .wrap-article { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.article-foot a { color: var(--text-3); text-decoration: none; }
+.article-foot a:hover { color: var(--text); }
 ```
 
 ---
 
-## 7. Interactions & Animation
+## 7. Utility Classes
+
+```css
+.wrap          /* 1160px max-width container — proposals */
+.wrap-article  /* 720px max-width container — subpages */
+.split         /* 4:8 two-column grid — proposals */
+.vh            /* visually hidden (screen reader only) */
+```
+
+---
+
+## 8. Interactions & Animation
 
 ### Standard transitions
 ```css
@@ -523,11 +717,11 @@ document.addEventListener("scroll", () => {
 
 ---
 
-## 8. Responsive Breakpoints
+## 9. Responsive Breakpoints
 
 | Breakpoint | Changes |
 |---|---|
-| `max-width: 980px` | Options: 2-col becomes 1-col (ctl drops below); timeline-notes → 2 cols |
+| `max-width: 980px` | Options: 2-col becomes 1-col; timeline-notes → 2 cols |
 | `max-width: 760px` | Body font 16px; split → single col; shots hidden; facts single col; steps/options col width narrows; people table → 40%; lockup gaps shrink; pricebar reflows |
 | `max-width: 520px` | People table fully block-stacked |
 
@@ -543,7 +737,7 @@ document.addEventListener("scroll", () => {
 
 ---
 
-## 9. Special Media Queries
+## 10. Special Media Queries
 
 ```css
 @media (prefers-reduced-motion: reduce) {
@@ -559,9 +753,9 @@ document.addEventListener("scroll", () => {
 
 ---
 
-## 10. Safe Area Insets (iOS notch / home bar)
+## 11. Safe Area Insets (iOS notch / home bar)
 ```css
-body::before { /* notch fill bar */
+body::before {
   content: ""; position: fixed; inset: 0 0 auto;
   height: env(safe-area-inset-top, 0px);
   z-index: 30; background: var(--header-bg);
@@ -573,7 +767,7 @@ body::before { /* notch fill bar */
 
 ---
 
-## 11. Logos & Brand Assets
+## 12. Logos & Brand Assets
 
 ### WE3 wordmark (inline SVG)
 `viewBox="285 193 1984 620"`, `fill="none"`, rendered using `fill="currentColor"` on paths. Applied as `color: var(--text)` so it adapts to dark mode. Display height: 20px (mobile: 16px).
@@ -586,11 +780,11 @@ Add a second SVG beside the WE3 mark in `.lockup`, separated by `.x` (×). Recom
 
 ---
 
-## 12. Data Attributes
+## 13. Data Attributes
 
 | Attribute | Element | Values | Effect |
 |---|---|---|---|
-| `data-theme` | `:root` | `"light"` / `"dark"` | Forces theme, overrides OS preference |
+| `data-theme` | `:root` / `<html>` | `"light"` / `"dark"` | Forces theme; default is `"light"` |
 | `data-level` | `.option` | `"0"` ... `"5"` | Level 0 dims the option letter |
 | `data-status` | `.g-row` | `"out"` / `""` | Dims gantt row when module deselected |
 | `data-pkg` | `.pkg` | `"recommended"` | Blue border on recommended package |
@@ -599,19 +793,32 @@ Add a second SVG beside the WE3 mark in `.lockup`, separated by `.x` (×). Recom
 
 ---
 
-## 13. Quick Start Template (agent instructions)
+## 14. Quick Start
 
-When building a new proposal HTML:
+### Proposal
+1. Set `<html lang="en" data-theme="light">`.
+2. Copy the full `<style>` block from `WE3-PancakeSwap-AppProposal.html` verbatim.
+3. Replace client-specific content (name, logo, project title) only.
+4. Use `.wrap` (1160px) on every section's inner container.
+5. Use `.split` + `.side` + content column for every section.
+6. All section headings go in `.side h2`; body content in the right column.
+7. Use `.steps` for core delivery phases; `.options` with `.scale` / `.meter` for configurable scope.
+8. Add a Gantt chart if timeline is specified (`.scroll-x > .gantt`).
+9. Always include the sticky `.pricebar` with at least one `.pkg` chip.
+10. Close with `.next` ordered list + `.ctas` buttons, then `.foot`.
+11. Include the dark mode toggle (`.theme-switch`) in the header with the JS from § 5.
+12. Set `body { padding-bottom: var(--bar-h); }`.
 
-1. Copy the full `<style>` block from `WE3-PancakeSwap-AppProposal.html` verbatim.
-2. Replace client-specific content (name, logo, project title) only.
-3. Use `.split` + `.side` + content column for every section.
-4. All section headings go in `.side h2`; body content in the right column.
-5. Use `.steps` list for the core delivery phases.
-6. Use `.options` with `.scale` / `.meter` for configurable scope items.
-7. Add a Gantt chart if timeline is specified (`.scroll-x > .gantt`).
-8. Always include the sticky `.pricebar` with at least one `.pkg` chip.
-9. Close with `.next` ordered list + `.ctas` buttons, then `.foot`.
-10. Add dark mode toggle button (`.theme-switch`) in the header.
-11. Never hardcode pixel values that have CSS variable equivalents.
-12. Never use a font family other than `var(--font)`.
+### Subpage (we3.co/slug)
+1. Set `<html lang="en" data-theme="light">`.
+2. Use the same font, token, and base CSS — omit sticky pricebar, split layout, and bar-h body padding.
+3. Use `.wrap-article` (720px) throughout.
+4. Structure: `<header class="article-head">` → `.article-body` → optional `.article-fig` / `.fix` / `.process` sections → `<footer class="article-foot">`.
+5. Pull tag pills, section labels, bracket CTAs, and figure captions as needed from § 6.
+6. **Deploy via Framer custom component export** — this is a manual step; plain HTML cannot be served at a we3.co subpath without it.
+
+### Rules that apply to both
+- Never hardcode pixel values that have CSS variable equivalents.
+- Never use a font family other than `var(--font)`.
+- Blue (`#2C6AFC`) is a functional interactive signal only — hover states, active/selected states, callout accents. Not a brand identity color.
+- Always lead with light: `data-theme="light"` on `<html>`, toggle-only dark mode.
