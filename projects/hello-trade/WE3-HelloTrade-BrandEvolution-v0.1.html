@@ -144,6 +144,9 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
 .gantt { --lab:260px; min-width:900px; font-size:14px; }
 .g-row { display:grid; grid-template-columns:var(--lab) 1fr; align-items:center; height:32px; position:relative; }
 .g-row.g-sep { margin-top:14px; }
+.g-stream-title { height:auto; margin-top:20px; }
+.g-stream-title:first-child { margin-top:0; }
+.g-stream-title .g-label { font-size:11px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-3); padding-bottom:6px; }
 .g-head { height:30px; color:var(--text-3); font-size:13px; }
 .g-label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:14px; color:var(--text); }
 .g-label b { font-weight:400; color:var(--accent-text); display:inline-block; width:2em; }
@@ -460,6 +463,10 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
           <div class="g-body">
             <span class="g-marker break-band" style="left:calc(var(--lab) + (100% - var(--lab)) * 0.157);width:calc((100% - var(--lab)) * 0.114)"><span>Holiday break</span></span>
             <span class="g-marker start" style="left:calc(var(--lab) + (100% - var(--lab)) * 0.007)"><span>Start 14 Dec</span></span>
+            <div class="g-row g-stream-title">
+              <span class="g-label">Stream 01</span>
+              <span class="g-track"></span>
+            </div>
             <div class="g-row">
               <span class="g-label"><b>01</b> Audit, positioning &amp; narrative</span>
               <span class="g-track">
@@ -467,14 +474,22 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
                 <span class="bar firm" style="left:0%;width:17%"></span>
               </span>
             </div>
-            <div class="g-row g-sep">
+            <div class="g-row g-stream-title">
+              <span class="g-label">Stream 02</span>
+              <span class="g-track"></span>
+            </div>
+            <div class="g-row">
               <span class="g-label"><b>02</b> Identity evolution</span>
               <span class="g-track">
                 <span class="bar soft" style="left:26%;width:26%"></span>
                 <span class="bar firm" style="left:29%;width:20%"></span>
               </span>
             </div>
-            <div class="g-row g-sep">
+            <div class="g-row g-stream-title">
+              <span class="g-label">Stream 03</span>
+              <span class="g-track"></span>
+            </div>
+            <div class="g-row">
               <span class="g-label"><b>3a</b> Website</span>
               <span class="g-track">
                 <span class="bar soft" style="left:47%;width:34%"></span>
