@@ -912,7 +912,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
           <span class="p-name">Recommended</span>
           <span class="p-price">€52k–58k</span>
         </button>
-        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-partner" data-price="€89k–98k" data-desc="Design Partner: research-led brand and product, built alongside your engineers.">
+        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-partner" data-price="€89k+" data-desc="Design Partner: research-led brand and product, built alongside your engineers.">
           <span class="p-name">Design Partner</span>
           <span class="p-price">€89k+</span>
         </button>
