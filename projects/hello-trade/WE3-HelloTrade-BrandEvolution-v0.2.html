@@ -188,6 +188,8 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
 .pkg[aria-checked="true"] .p-price { color:var(--on-accent); opacity:.85; }
 .pkg .p-name { font-size:15px; line-height:1.2; }
 .pkg .p-price { font-size:13px; color:var(--text-3); }
+.pkg .p-rec { font-size:10px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--accent-text); line-height:1; }
+.pkg[aria-checked="true"] .p-rec { color:var(--on-accent); opacity:.75; }
 .pb-est { text-align:right; flex:none; }
 .pb-est .e-label { font-size:13px; color:var(--text-3); display:block; }
 .pb-est .e-price { font-size:clamp(1.4rem,2.6vw,1.9rem); line-height:1.05; letter-spacing:-0.02em; color:var(--text); }
@@ -352,7 +354,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
     <p class="lede">We propose three ways forward, depending on how far and how fast you want to go:</p>
     <ul class="pkg-intro-list">
       <li><strong>Core:</strong> an identity evolution with quick wins that get you safely to your Series A.</li>
-      <li><strong>Recommended:</strong> a brand overhaul built on in-depth strategy and narrative, which is what HelloTrade needs to compete, whatever the timing.</li>
+      <li><strong>Rebrand:</strong> our recommended package — a brand overhaul built on in-depth strategy and narrative, which is what HelloTrade needs to compete, whatever the timing.</li>
       <li><strong>Design Partner:</strong> the patient, Apple-style approach. Design research with traders across Asia, then a brand and product built on what we learn, together with your engineers.</li>
     </ul>
   </div>
@@ -422,7 +424,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
           <li class="step">
             <span class="num">II</span>
             <div class="s-main">
-              <p class="title">Recommended – Brand overhaul.</p>
+              <p class="title">Rebrand – Brand overhaul.</p>
               <p class="sum">We build new brand foundations from strategy and narrative, and carry them into your website, investor story, content and key product screens.</p>
               <button class="approach-pkg-link" data-panel="panel-recommended">View Package II scope →</button>
             </div>
@@ -528,7 +530,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
       <div class="pkg-panel" id="panel-recommended">
         <div class="scope-header">
           <div class="pkg-badge">Package II · Recommended ∙ Cash Only</div>
-          <h2>Brand overhaul</h2>
+          <h2>Rebrand</h2>
           <p class="pkg-meta">Design Team · 6–8 Weeks · Parallel streams</p>
         </div>
 
@@ -958,8 +960,9 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
           <span class="p-name">Core</span>
           <span class="p-price">€32k–38k</span>
         </button>
-        <button class="pkg" role="switch" aria-checked="true" data-panel="panel-recommended" data-price="€52k–58k" data-desc="Recommended: brand overhaul built on in-depth strategy and narrative.">
-          <span class="p-name">Recommended</span>
+        <button class="pkg" role="switch" aria-checked="true" data-panel="panel-recommended" data-price="€52k–58k" data-desc="Rebrand: brand overhaul built on in-depth strategy and narrative — our recommended package.">
+          <span class="p-rec">Recommended</span>
+          <span class="p-name">Rebrand</span>
           <span class="p-price">€52k–58k</span>
         </button>
         <button class="pkg" role="switch" aria-checked="false" data-panel="panel-partner" data-price="€89k+" data-desc="Design Partner: research-led brand and product, built alongside your engineers.">
@@ -973,7 +976,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
       </div>
     </div>
     <div class="pb-note">
-      <span id="pb-desc">Recommended: brand overhaul built on in-depth strategy and narrative.</span>
+      <span id="pb-desc">Rebrand: brand overhaul built on in-depth strategy and narrative — our recommended package.</span>
       <span class="pb-disc">Final calculation after we align on initial project scope.</span>
     </div>
   </div>
