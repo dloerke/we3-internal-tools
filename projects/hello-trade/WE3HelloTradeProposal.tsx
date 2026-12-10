@@ -967,9 +967,9 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
           <span class="p-price">€32k–38k</span>
         </button>
         <button class="pkg" role="switch" aria-checked="true" data-panel="panel-recommended" data-price="€52k–58k" data-desc="Rebrand: brand overhaul built on in-depth strategy and narrative — our recommended package.">
-          <span class="p-rec">Recommended</span>
           <span class="p-name">Rebrand</span>
           <span class="p-price">€52k–58k</span>
+          <span class="p-rec">Recommended</span>
         </button>
         <button class="pkg" role="switch" aria-checked="false" data-panel="panel-partner" data-price="€89k+" data-desc="Design Partner: research-led brand and product, built alongside your engineers.">
           <span class="p-name">Design Partner</span>
