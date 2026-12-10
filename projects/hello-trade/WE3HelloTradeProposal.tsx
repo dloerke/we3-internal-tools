@@ -574,7 +574,7 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
                 </ul>
                 <h4>5 · Key product screens</h4>
                 <ul>
-                  <li>Up to 6 key screens in the new brand: onboarding, markets home, trade, portfolio</li>
+                  <li>Up to 4 key screens in the new brand: onboarding, markets home, trade, portfolio</li>
                   <li>In-app campaign moments</li>
                   <li>Shareable trade and PnL cards</li>
                   <li>UI component starter kit in Figma</li>
@@ -904,13 +904,13 @@ h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.05; letter-spacing:-0.025
   <div class="wrap">
     <div class="pb-row">
       <div class="pb-pkgs" role="group" aria-label="Select a package">
-        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-core" data-price="€33k–38k" data-desc="Core: identity evolution with quick wins that get you safely to your Series A.">
+        <button class="pkg" role="switch" aria-checked="false" data-panel="panel-core" data-price="€32k–38k" data-desc="Core: identity evolution with quick wins that get you safely to your Series A.">
           <span class="p-name">Core</span>
-          <span class="p-price">€33k–38k</span>
+          <span class="p-price">€32k–38k</span>
         </button>
-        <button class="pkg" role="switch" aria-checked="true" data-panel="panel-recommended" data-price="€46k–52k" data-desc="Recommended: brand overhaul built on in-depth strategy and narrative.">
+        <button class="pkg" role="switch" aria-checked="true" data-panel="panel-recommended" data-price="€52k–58k" data-desc="Recommended: brand overhaul built on in-depth strategy and narrative.">
           <span class="p-name">Recommended</span>
-          <span class="p-price">€46k–52k</span>
+          <span class="p-price">€52k–58k</span>
         </button>
         <button class="pkg" role="switch" aria-checked="false" data-panel="panel-partner" data-price="€89k–98k" data-desc="Design Partner: research-led brand and product, built alongside your engineers.">
           <span class="p-name">Design Partner</span>
